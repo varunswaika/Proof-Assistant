@@ -1,0 +1,71 @@
+# Dependencies
+node_modules/
+
+# Environment Variables & Secrets
+.env
+.env.*
+!.env.example
+*.env
+backend/.env
+backend/.env.*
+!backend/.env.example
+backend/.admin_password.json
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+backend/proofs.db
+backend/*.db
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg
+*.egg-info/
+dist-python/
+build/
+wheels/
+pip-wheel-metadata/
+*.manifest
+*.spec
+
+# Logs
+*.log
+logs/
+backend/logs/
+*.log.*
+
+# Build
+dist/
+build/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+*.bak
+*.tmp
+
+# Testing
+.coverage
+htmlcov/
+.pytest_cache/
+.tox/
+
+# Backup files
+*.backup
+*.bak
+*~
+
+# Runtime data (never commit)
+backend/email_queue.json

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "set_theory",
+    "name": "Set Theory",
+    "symbols": [
+      {"id": "0", "name": "Empty set", "display": "∅", "latex": "\\emptyset", "arity": 0},
+      {"id": "1", "name": "Universal set", "display": "𝒰", "latex": "\\mathcal{U}", "arity": 0},
+      {"id": "!", "name": "Complement", "display": "ᶜ", "latex": "^{c}", "arity": -1},
+      {"id": "|", "name": "Union", "display": "∪", "latex": "\\cup", "arity": 2},
+      {"id": "&", "name": "Intersection", "display": "∩", "latex": "\\cap", "arity": 2},
+      {"id": "-", "name": "Set difference", "display": "\\", "latex": "\\setminus", "arity": 2},
+      {"id": "+", "name": "Symmetric difference", "display": "⊕", "latex": "\\oplus", "arity": 2}
+    ],
+    "equality": {"display": "=", "latex": "="}
+  },
+  {
+    "id": "boolean_algebra",
+    "name": "Boolean Algebra",
+    "symbols": [
+      {"id": "0", "name": "Zero", "display": "0", "latex": "0", "arity": 0},
+      {"id": "1", "name": "One", "display": "1", "latex": "1", "arity": 0},
+      {"id": "!", "name": "Complement", "display": "'", "latex": "'", "arity": -1},
+      {"id": "|", "name": "Boolean OR", "display": "∨", "latex": "\\lor", "arity": 2},
+      {"id": "&", "name": "Boolean AND", "display": "∧", "latex": "\\land", "arity": 2}
+    ],
+    "equality": {"display": "≡", "latex": "\\equiv"}
+  },
+  {
+    "id": "propositional_logic",
+    "name": "Propositional Logic",
+    "symbols": [
+      {"id": "0", "name": "False", "display": "⊥", "latex": "\\bot", "arity": 0},
+      {"id": "1", "name": "True", "display": "⊤", "latex": "\\top", "arity": 0},
+      {"id": "!", "name": "Negation", "display": "¬", "latex": "\\neg", "arity": 1},
+      {"id": "|", "name": "Disjunction", "display": "∨", "latex": "\\lor", "arity": 2},
+      {"id": "&", "name": "Conjunction", "display": "∧", "latex": "\\land", "arity": 2},
+      {"id": ">", "name": "Implication", "display": "→", "latex": "\\rightarrow", "arity": 2},
+      {"id": "~", "name": "Biconditional", "display": "↔", "latex": "\\leftrightarrow", "arity": 2}
+    ],
+    "equality": {"display": "≡", "latex": "\\equiv"}
+  }
+]

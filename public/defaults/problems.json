@@ -1,0 +1,473 @@
+{
+  "problems": [
+    {
+      "week": 1,
+      "number": 1,
+      "theory": "set_theory",
+      "name": " Week 1 Q 1: Set Theory Basics ",
+      "description": "Solve the following set theory equation using the provided laws.",
+      "LHS": "A \\ (B ∩ C)",
+      "RHS": "(A \\ B) ∪ (A \\ C)",
+      "hints": "Consider using the Absorption Law and try to simplify step by step.",
+      "custom": false,
+      "meta": false,
+      "rules": [
+        {
+          "name": "comm_union",
+          "text": "Commutativity of ∪",
+          "LHS": "x ∪ y",
+          "RHS": "y ∪ x",
+          "level": 1
+        },
+        {
+          "name": "comm_inter",
+          "text": "Commutativity of ∩",
+          "LHS": "x ∩ y",
+          "RHS": "y ∩ x",
+          "level": 1
+        },
+        {
+          "name": "assoc_union",
+          "text": "Associativity of ∪",
+          "LHS": "(x ∪ y) ∪ z",
+          "RHS": "x ∪ (y ∪ z)",
+          "level": 1
+        },
+        {
+          "name": "assoc_inter",
+          "text": "Associativity of ∩",
+          "LHS": "(x ∩ y) ∩ z",
+          "RHS": "x ∩ (y ∩ z)",
+          "level": 1
+        },
+        {
+          "name": "dist_inter_union",
+          "text": "Distributivity of ∩ over ∪",
+          "LHS": "x ∩ (y ∪ z)",
+          "RHS": "(x ∩ y) ∪ (x ∩ z)",
+          "level": 1
+        },
+        {
+          "name": "dist_union_inter",
+          "text": "Distributivity of ∪ over ∩",
+          "LHS": "x ∪ (y ∩ z)",
+          "RHS": "(x ∪ y) ∩ (x ∪ z)",
+          "level": 1
+        },
+        {
+          "name": "identity_union",
+          "text": "Identity of ∪",
+          "LHS": "x ∪ ∅",
+          "RHS": "x",
+          "level": 1
+        },
+        {
+          "name": "identity_inter",
+          "text": "Identity of ∩",
+          "LHS": "x ∩ 𝒰",
+          "RHS": "x",
+          "level": 1
+        },
+        {
+          "name": "complement_union",
+          "text": "Complement with ∪",
+          "LHS": "x ∪ xᶜ",
+          "RHS": "𝒰",
+          "level": 1
+        },
+        {
+          "name": "complement_inter",
+          "text": "Complement with ∩",
+          "LHS": "x ∩ xᶜ",
+          "RHS": "∅",
+          "level": 1
+        },
+        {
+          "name": "def_diff",
+          "text": "Definition",
+          "LHS": "x \\ y",
+          "RHS": "x ∩ yᶜ",
+          "level": 2
+        },
+        {
+          "name": "def_symdiff",
+          "text": "Definition",
+          "LHS": "x ⊕ y",
+          "RHS": "(x ∩ yᶜ) ∪ (xᶜ ∩ y)",
+          "level": 2
+        },
+        {
+          "name": "idem_union",
+          "text": "Idempotence of ∪",
+          "LHS": "x ∪ x",
+          "RHS": "x",
+          "level": 3
+        },
+        {
+          "name": "idem_inter",
+          "text": "Idempotence of ∩",
+          "LHS": "x ∩ x",
+          "RHS": "x",
+          "level": 3
+        },
+        {
+          "name": "dbl_comp",
+          "text": "Double Complement",
+          "LHS": "xᶜᶜ",
+          "RHS": "x",
+          "level": 3
+        },
+        {
+          "name": "dem_union",
+          "text": "De Morgan's over ∪",
+          "LHS": "(x ∪ y)ᶜ",
+          "RHS": "xᶜ ∩ yᶜ",
+          "level": 3
+        },
+        {
+          "name": "dem_inter",
+          "text": "De Morgan's over ∩",
+          "LHS": "(x ∩ y)ᶜ",
+          "RHS": "xᶜ ∪ yᶜ",
+          "level": 3
+        },
+        {
+          "name": "abs_inter",
+          "text": "Absorption of ∩",
+          "LHS": "x ∩ (x ∪ y)",
+          "RHS": "x",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "week": 2,
+      "number": 1,
+      "theory": "set_theory",
+      "name": " Week 1 Q 1: Set Theory Basics ",
+      "description": "Solve the following set theory equation using the provided laws.",
+      "LHS": "A ∩ ∅",
+      "RHS": "∅",
+      "hints": "Consider using the Absorption Law and try to simplify step by step.",
+      "custom": true,
+      "meta": true,
+      "rules": [
+        {
+          "name": "comm_union",
+          "text": "Commutativity of ∪",
+          "LHS": "x ∪ y",
+          "RHS": "y ∪ x",
+          "level": 1
+        },
+        {
+          "name": "comm_inter",
+          "text": "Commutativity of ∩",
+          "LHS": "x ∩ y",
+          "RHS": "y ∩ x",
+          "level": 1
+        },
+        {
+          "name": "assoc_union",
+          "text": "Associativity of ∪",
+          "LHS": "(x ∪ y) ∪ z",
+          "RHS": "x ∪ (y ∪ z)",
+          "level": 1
+        },
+        {
+          "name": "assoc_inter",
+          "text": "Associativity of ∩",
+          "LHS": "(x ∩ y) ∩ z",
+          "RHS": "x ∩ (y ∩ z)",
+          "level": 1
+        },
+        {
+          "name": "dist_inter_union",
+          "text": "Distributivity of ∩ over ∪",
+          "LHS": "x ∩ (y ∪ z)",
+          "RHS": "(x ∩ y) ∪ (x ∩ z)",
+          "level": 1
+        },
+        {
+          "name": "dist_union_inter",
+          "text": "Distributivity of ∪ over ∩",
+          "LHS": "x ∪ (y ∩ z)",
+          "RHS": "(x ∪ y) ∩ (x ∪ z)",
+          "level": 1
+        },
+        {
+          "name": "identity_union",
+          "text": "Identity of ∪",
+          "LHS": "x ∪ ∅",
+          "RHS": "x",
+          "level": 1
+        },
+        {
+          "name": "identity_inter",
+          "text": "Identity of ∩",
+          "LHS": "x ∩ 𝒰",
+          "RHS": "x",
+          "level": 1
+        },
+        {
+          "name": "complement_union",
+          "text": "Complement with ∪",
+          "LHS": "x ∪ xᶜ",
+          "RHS": "𝒰",
+          "level": 1
+        },
+        {
+          "name": "complement_inter",
+          "text": "Complement with ∩",
+          "LHS": "x ∩ xᶜ",
+          "RHS": "∅",
+          "level": 1
+        },
+        {
+          "name": "def_diff",
+          "text": "Definition",
+          "LHS": "x \\ y",
+          "RHS": "x ∩ yᶜ",
+          "level": 2
+        },
+        {
+          "name": "def_symdiff",
+          "text": "Definition",
+          "LHS": "x ⊕ y",
+          "RHS": "(x ∩ yᶜ) ∪ (xᶜ ∩ y)",
+          "level": 2
+        },
+        {
+          "name": "idem_union",
+          "text": "Idempotence of ∪",
+          "LHS": "x ∪ x",
+          "RHS": "x",
+          "level": 3
+        },
+        {
+          "name": "idem_inter",
+          "text": "Idempotence of ∩",
+          "LHS": "x ∩ x",
+          "RHS": "x",
+          "level": 3
+        },
+        {
+          "name": "dbl_comp",
+          "text": "Double Complement",
+          "LHS": "xᶜᶜ",
+          "RHS": "x",
+          "level": 3
+        },
+        {
+          "name": "dem_union",
+          "text": "De Morgan's over ∪",
+          "LHS": "(x ∪ y)ᶜ",
+          "RHS": "xᶜ ∩ yᶜ",
+          "level": 3
+        },
+        {
+          "name": "dem_inter",
+          "text": "De Morgan's over ∩",
+          "LHS": "(x ∩ y)ᶜ",
+          "RHS": "xᶜ ∪ yᶜ",
+          "level": 3
+        },
+        {
+          "name": "abs_inter",
+          "text": "Absorption of ∩",
+          "LHS": "x ∩ (x ∪ y)",
+          "RHS": "x",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "week": 2,
+      "number": 2,
+      "theory": "set_theory",
+      "name": " Week 1 Q 1: Set Theory Basics ",
+      "description": "Solve the following set theory equation using the provided laws.",
+      "LHS": "(A ∪ B) \\ (A ∩ B)",
+      "RHS": "(A \\ B) ∪ (B \\ A)",
+      "hints": "Consider using the Absorption Law and try to simplify step by step.",
+      "custom": true,
+      "meta": true,
+      "rules": [
+        {
+          "name": "comm_union",
+          "text": "Commutativity of ∪",
+          "LHS": "x ∪ y",
+          "RHS": "y ∪ x",
+          "level": 1
+        },
+        {
+          "name": "comm_inter",
+          "text": "Commutativity of ∩",
+          "LHS": "x ∩ y",
+          "RHS": "y ∩ x",
+          "level": 1
+        },
+        {
+          "name": "assoc_union",
+          "text": "Associativity of ∪",
+          "LHS": "(x ∪ y) ∪ z",
+          "RHS": "x ∪ (y ∪ z)",
+          "level": 1
+        },
+        {
+          "name": "assoc_inter",
+          "text": "Associativity of ∩",
+          "LHS": "(x ∩ y) ∩ z",
+          "RHS": "x ∩ (y ∩ z)",
+          "level": 1
+        },
+        {
+          "name": "dist_inter_union",
+          "text": "Distributivity of ∩ over ∪",
+          "LHS": "x ∩ (y ∪ z)",
+          "RHS": "(x ∩ y) ∪ (x ∩ z)",
+          "level": 1
+        },
+        {
+          "name": "dist_union_inter",
+          "text": "Distributivity of ∪ over ∩",
+          "LHS": "x ∪ (y ∩ z)",
+          "RHS": "(x ∪ y) ∩ (x ∪ z)",
+          "level": 1
+        },
+        {
+          "name": "identity_union",
+          "text": "Identity of ∪",
+          "LHS": "x ∪ ∅",
+          "RHS": "x",
+          "level": 1
+        },
+        {
+          "name": "identity_inter",
+          "text": "Identity of ∩",
+          "LHS": "x ∩ 𝒰",
+          "RHS": "x",
+          "level": 1
+        },
+        {
+          "name": "complement_union",
+          "text": "Complement with ∪",
+          "LHS": "x ∪ xᶜ",
+          "RHS": "𝒰",
+          "level": 1
+        },
+        {
+          "name": "complement_inter",
+          "text": "Complement with ∩",
+          "LHS": "x ∩ xᶜ",
+          "RHS": "∅",
+          "level": 1
+        },
+        {
+          "name": "def_diff",
+          "text": "Definition",
+          "LHS": "x \\ y",
+          "RHS": "x ∩ yᶜ",
+          "level": 2
+        },
+        {
+          "name": "def_symdiff",
+          "text": "Definition",
+          "LHS": "x ⊕ y",
+          "RHS": "(x ∩ yᶜ) ∪ (xᶜ ∩ y)",
+          "level": 2
+        },
+        {
+          "name": "idem_union",
+          "text": "Idempotence of ∪",
+          "LHS": "x ∪ x",
+          "RHS": "x",
+          "level": 3
+        },
+        {
+          "name": "idem_inter",
+          "text": "Idempotence of ∩",
+          "LHS": "x ∩ x",
+          "RHS": "x",
+          "level": 3
+        },
+        {
+          "name": "dbl_comp",
+          "text": "Double Complement",
+          "LHS": "xᶜᶜ",
+          "RHS": "x",
+          "level": 3
+        },
+        {
+          "name": "dem_union",
+          "text": "De Morgan's over ∪",
+          "LHS": "(x ∪ y)ᶜ",
+          "RHS": "xᶜ ∩ yᶜ",
+          "level": 3
+        },
+        {
+          "name": "dem_inter",
+          "text": "De Morgan's over ∩",
+          "LHS": "(x ∩ y)ᶜ",
+          "RHS": "xᶜ ∪ yᶜ",
+          "level": 3
+        },
+        {
+          "name": "abs_inter",
+          "text": "Absorption of ∩",
+          "LHS": "x ∩ (x ∪ y)",
+          "RHS": "x",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "week": 2,
+      "number": 3,
+      "theory": "propositional_logic",
+      "name": " Week 2 Q 1: Propositional Logic Basics ",
+      "description": "Prove the following logical equivalence using the provided laws.",
+      "LHS": "(x ∨ y) ∧ (x ∨ y′)",
+      "RHS": "x",
+      "hints": "Consider using De Morgan's Law and try to simplify step by step.",
+      "custom": true,
+      "meta": true,
+      "rules": [
+        {
+          "name": "dem_and",
+          "text": "De Morgan's Law for ∧",
+          "LHS": "¬(P ∧ Q)",
+          "RHS": "¬P ∨ ¬Q",
+          "level": 1
+        },
+        {
+          "name": "dem_or",
+          "text": "De Morgan's Law for ∨",
+          "LHS": "¬(P ∨ Q)",
+          "RHS": "¬P ∧ ¬Q",
+          "level": 1
+        },
+        {
+          "name": "double_neg",
+          "text": "Double Negation",
+          "LHS": "¬(¬P)",
+          "RHS": "P",
+          "level": 2
+        },
+        {
+          "name": "comm_and",
+          "text": "Commutativity of ∧",
+          "LHS": "P ∧ Q",
+          "RHS": "Q ∧ P",
+          "level": 2
+        },
+        {
+          "name": "comm_or",
+          "text": "Commutativity of ∨",
+          "LHS": "P ∨ Q",
+          "RHS": "Q ∨ P",
+          "level": 2
+        }
+      ]
+    }
+  ]
+}

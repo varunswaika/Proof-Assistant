@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- QED Box Logo - Matches Font Awesome Regular line width -->
+
+  <!-- Outer square (QED tombstone) -->
+  <rect x="96" y="96" width="320" height="320"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="32"
+        stroke-linejoin="miter"
+        rx="16"/>
+
+  <!-- Inner mathematical symbols - theorem representation -->
+  <!-- Top premise line -->
+  <path d="M 160 180 Q 256 170 352 180"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="24"
+        stroke-linecap="round"/>
+
+  <!-- Middle inference line -->
+  <path d="M 160 256 Q 256 246 352 256"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="24"
+        stroke-linecap="round"/>
+
+  <!-- Bottom conclusion line (slightly longer to emphasize) -->
+  <path d="M 140 332 Q 256 322 372 332"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="28"
+        stroke-linecap="round"/>
+</svg>

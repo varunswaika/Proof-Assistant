@@ -1,0 +1,573 @@
+/* Global Styles */
+
+// ====================================
+// SCSS BREAKPOINT MIXINS
+// ====================================
+$breakpoint-xs: 480px;
+$breakpoint-sm: 640px;
+$breakpoint-md: 768px;
+$breakpoint-lg: 1024px;
+
+@mixin xs {
+  @media (max-width: $breakpoint-xs) {
+    @content;
+  }
+}
+
+@mixin sm {
+  @media (max-width: $breakpoint-sm) {
+    @content;
+  }
+}
+
+@mixin md {
+  @media (max-width: $breakpoint-md) {
+    @content;
+  }
+}
+
+@mixin lg {
+  @media (max-width: $breakpoint-lg) {
+    @content;
+  }
+}
+
+/* Font Face Declarations */
+@font-face {
+  font-family: 'Fira Sans';
+  src: url('/FiraSans-Light.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Fira Sans';
+  src: url('/FiraSans-Regular.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Fira Math';
+  src: url('/FiraMath.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* CSS Variables */
+:root {
+  /* Spacing */
+  --spacing-xxs: 0.125rem;
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+
+  /* Padding shortcuts */
+  --padding-xxs: var(--spacing-xxs);
+  --padding-xs: var(--spacing-xs);
+  --padding-sm: var(--spacing-sm);
+  --padding-md: var(--spacing-md);
+  --padding-lg: var(--spacing-lg);
+
+  /* Border */
+  --border-width: 1.5px;
+
+  /* Shadow */
+  --shadow-depth: 5px;
+
+  /* Fonts */
+  --font-sans: 'Fira Sans', sans-serif;
+  --font-math: 'Fira Math', serif;
+
+  /* Font sizes */
+  --font-size-xxs: 0.625rem;  /* 10px - mobile only */
+  --font-size-xs: 0.75rem;    /* 12px - small text */
+  --font-size-sm: 0.875rem;   /* 14px - compact text */
+  --font-size-base: 1rem;     /* 16px - default body text */
+  --font-size-lg: 1.125rem;   /* 18px - emphasis */
+  --font-size-xl: 1.25rem;    /* 20px - headings (max size) */
+
+  /* Dimensions */
+  --max-height-drawer: 24rem;
+  --max-height-dropdown: 20rem;
+  --max-width-tooltip: 350px;
+
+  /* Offsets for shadow effect */
+  --shadow-offset-x: -2px;
+  --shadow-offset-y: -1px;
+
+  /* Dimensions - specific */
+  --logo-size: 5rem;
+  --icon-size-sm: 0.75rem;
+  --icon-size-base: 1rem;
+  --icon-size-lg: 1.25rem;
+
+  /* Breakpoints - Use these for consistent responsive behavior */
+  --breakpoint-xs: 480px;   /* Extra small - phones in portrait */
+  --breakpoint-sm: 640px;   /* Small - phones in landscape */
+  --breakpoint-md: 768px;   /* Medium - tablets */
+  --breakpoint-lg: 1024px;  /* Large - desktops */
+}
+
+/* Global Resets */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  color: var(--color-text);
+}
+
+/* Apply sans font to everything except KaTeX math and inputs */
+*:not(.katex):not(.katex *):not(input):not(textarea):not(.rule-name):not(.law-name):not(.rule-text) {
+  font-family: var(--font-sans);
+}
+
+body {
+  font-size: var(--font-size-base);
+  line-height: 1.3;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--color-background);
+}
+
+/* Apply Fira Math to all inputs and rule/law names */
+input, textarea, .rule-name, .law-name, .rule-text {
+  font-family: var(--font-math);
+}
+
+/* Shadow Effect Utilities - 3D depth effect with outer/inner pattern */
+
+/* Outer containers - provide the shadow depth */
+.shadow-outer {
+  border: var(--border-width) solid;
+  border-radius: var(--border-radius);
+  padding: 0 0 var(--shadow-depth) 0;
+}
+
+.shadow-outer-primary {
+  border-color: var(--border-primary);
+  background: var(--bg-primary);
+}
+
+.shadow-outer-secondary {
+  border-color: var(--border-secondary);
+  background: var(--bg-secondary);
+}
+
+.shadow-outer-muted {
+  border-color: var(--border-muted);
+  background: var(--bg-muted);
+}
+
+/* Inner container - the elevated surface */
+.shadow-inner {
+  margin: var(--shadow-offset-x) var(--shadow-offset-y);
+  border: var(--border-width) solid;
+  border-radius: var(--border-radius);
+  background: var(--color-background);
+}
+
+.shadow-inner-primary {
+  border-color: var(--border-primary);
+  background: var(--color-background);
+}
+
+.shadow-inner-secondary {
+  border-color: var(--border-secondary);
+  background: var(--color-background);
+}
+
+.shadow-inner-muted {
+  border-color: var(--border-muted);
+  background: var(--color-background);
+}
+
+/* ====================
+   UTILITY CLASSES
+   ====================
+
+   Tailwind-style utilities for consistent, reusable styling.
+   Use these instead of custom CSS whenever possible.
+*/
+
+/* Flexbox Layout */
+.flex {
+  display: flex;
+}
+
+.flex-col {
+  flex-direction: column;
+}
+
+.flex-row {
+  flex-direction: row;
+}
+
+.flex-center {
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-between {
+  justify-content: space-between;
+}
+
+.flex-wrap {
+  flex-wrap: wrap;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.items-start {
+  align-items: flex-start;
+}
+
+.items-end {
+  align-items: flex-end;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.justify-start {
+  justify-content: flex-start;
+}
+
+.justify-end {
+  justify-content: flex-end;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+.flex-1 {
+  flex: 1;
+}
+
+/* Gap Utilities */
+.gap-xs {
+  gap: var(--spacing-xs);
+}
+
+.gap-sm {
+  gap: var(--spacing-sm);
+}
+
+.gap-md {
+  gap: var(--spacing-md);
+}
+
+.gap-lg {
+  gap: var(--spacing-lg);
+}
+
+/* Padding Utilities */
+.p-xs {
+  padding: var(--spacing-xs);
+}
+
+.p-sm {
+  padding: var(--spacing-sm);
+}
+
+.p-md {
+  padding: var(--spacing-md);
+}
+
+.p-lg {
+  padding: var(--spacing-lg);
+}
+
+.px-sm {
+  padding-left: var(--spacing-sm);
+  padding-right: var(--spacing-sm);
+}
+
+.px-md {
+  padding-left: var(--spacing-md);
+  padding-right: var(--spacing-md);
+}
+
+.py-sm {
+  padding-top: var(--spacing-sm);
+  padding-bottom: var(--spacing-sm);
+}
+
+.py-md {
+  padding-top: var(--spacing-md);
+  padding-bottom: var(--spacing-md);
+}
+
+/* Width Utilities */
+.w-full {
+  width: 100%;
+}
+
+/* Text Utilities */
+.text-center {
+  text-align: center;
+}
+
+.text-left {
+  text-align: left;
+}
+
+.text-right {
+  text-align: right;
+}
+
+/* Modal Block - Standardized backdrop for overlays */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: color-mix(in srgb, var(--border-muted) 30%, transparent);
+  z-index: 30;
+  cursor: pointer;
+}
+
+/* Info Section Components - Shared by Proof and Playground views */
+.shortcuts-mini {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  font-size: var(--font-size-xs);
+  border-left: var(--border-width) solid var(--border-muted);
+  border-top: var(--border-width) solid var(--border-muted);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+}
+
+.shortcuts-mini.two-col {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.shortcut-mini {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  padding: var(--padding-sm);
+  border-right: var(--border-width) solid var(--border-muted);
+  border-bottom: var(--border-width) solid var(--border-muted);
+}
+
+.shortcut-mini kbd {
+  padding: var(--padding-xs);
+  border: var(--border-width) solid var(--border-muted);
+  border-radius: var(--border-radius);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+}
+
+.shortcut-mini span:last-child {
+  padding: var(--padding-xs);
+  border: var(--border-width) solid var(--border-muted);
+  border-radius: var(--border-radius);
+}
+
+.info-trigger {
+  cursor: help;
+  user-select: none;
+}
+
+.click-hint {
+  font-size: var(--font-size-xs);
+  font-weight: 400;
+  text-transform: lowercase;
+  color: var(--border-muted);
+}
+
+/* Action Button Rows - Standardized control sections */
+.actions {
+  display: flex;
+  gap: var(--spacing-md);
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.actions--start {
+  justify-content: flex-start;
+}
+
+.actions--center {
+  justify-content: center;
+}
+
+/* Equation Display Boxes - Standardized equation/expression boxes */
+.equation-box {
+  text-align: center;
+  padding: var(--padding-sm);
+  border: var(--border-width) solid var(--border-muted);
+  border-radius: var(--border-radius);
+  font-size: var(--font-size-base);
+}
+
+.equation-box--lg {
+  padding: var(--padding-md);
+  font-size: var(--font-size-lg);
+}
+
+/* Common Layout Utilities */
+
+/* Section Title - for uppercase section headers */
+.section-title {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0;
+}
+
+/* Form Group - for form field containers */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.form-group label {
+  font-weight: 600;
+  font-size: var(--font-size-sm);
+}
+
+/* Input Group - for horizontal input arrangements */
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+/* Card Container - standardized flat container */
+.card {
+  border: var(--border-width) solid var(--color-text);
+  border-radius: var(--border-radius);
+  padding: 0;
+}
+
+/* Card Header - optional header with full-width underline */
+.card-header {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-bottom: var(--border-width) solid var(--color-text);
+}
+
+/* Card Inner - main content area */
+.card-inner {
+  padding: var(--spacing-md);
+}
+
+/* Form System - vertical layout with rows */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.form-row {
+  display: flex;
+  gap: var(--spacing-md);
+  width: 100%;
+}
+
+.form-row > * {
+  flex: 1;
+  min-width: 0;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  width: 100%;
+}
+
+.form-group label {
+  font-weight: 600;
+  font-size: var(--font-size-sm);
+}
+
+/* Responsive: stack form rows on mobile */
+.form-row {
+  @include md {
+    flex-direction: column;
+  }
+}
+
+/* Print Styles */
+@media print {
+  /* Hide UI elements */
+  .no-print,
+  nav,
+  .navbar,
+  .drawer,
+  button:not(.keep-in-print),
+  .shadow-outer,
+  .shadow-inner,
+  .controls-section,
+  .print-actions {
+    display: none !important;
+  }
+
+  /* Reset page layout */
+  * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  body {
+    background: white;
+    color: black;
+    font-size: 12pt;
+    line-height: 1.5;
+  }
+
+  /* Page setup */
+  @page {
+    size: A4;
+    margin: 2cm;
+  }
+
+  /* Prevent page breaks */
+  h1, h2, h3, h4, h5, h6 {
+    page-break-after: avoid;
+    page-break-inside: avoid;
+  }
+
+  img, svg, .katex {
+    page-break-inside: avoid;
+  }
+
+  /* Optimize colors for print */
+  * {
+    background: white !important;
+    color: black !important;
+    border-color: black !important;
+  }
+
+  /* Ensure links are visible */
+  a {
+    text-decoration: underline;
+  }
+
+  a[href]:after {
+    content: " (" attr(href) ")";
+    font-size: 0.8em;
+  }
+
+  /* KaTeX should maintain its styling */
+  .katex * {
+    color: inherit !important;
+  }
+}

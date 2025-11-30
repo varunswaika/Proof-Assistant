@@ -1,0 +1,132 @@
+{
+  "title": "COMP9020 Foundations of Computer Science",
+  "tool": "Proof Assistant 2.0",
+  "ui": {
+    "navbar": true,
+    "logo": true,
+    "logo-path": "logo.png",
+    "playground": true,
+    "authentication": false,
+    "border-radius": "0px",
+    "3d-shadows": false,
+    "colors": {
+        "primary": "#FFC500",
+        "secondary": "#522E92",
+        "background": "#ffffff",
+        "text": "#333333",
+        "success": "#16a34a",
+        "error": "#dc2626"
+    }
+  },
+  "playground": {
+    "meta": true,
+    "custom": true
+  },
+  "proof": {
+    "strict": true
+  },
+  "merge": {
+    "set_theory": {
+      "comm": {
+        "name": "Commutativity",
+        "laws": ["comm_union", "comm_inter"]
+      },
+      "assoc": {
+        "name": "Associativity",
+        "laws": ["assoc_union", "assoc_inter"]
+      },
+      "dist": {
+        "name": "Distributivity",
+        "laws": ["dist_inter_union", "dist_union_inter"]
+      },
+      "identity": {
+        "name": "Identity",
+        "laws": ["identity_union", "identity_inter"]
+      },
+      "complement": {
+        "name": "Complement",
+        "laws": ["complement_union", "complement_inter"]
+      },
+      "idem": {
+        "name": "Idempotence",
+        "laws": ["idem_union", "idem_inter"]
+      },
+      "dem": {
+        "name": "De Morgan's Laws",
+        "laws": ["dem_union", "dem_inter"]
+      },
+      "abs": {
+        "name": "Absorption",
+        "laws": ["abs_union", "abs_inter"]
+      }
+    },
+    "boolean_algebra": {
+      "comm": {
+        "name": "Commutativity",
+        "laws": ["comm_or", "comm_and"]
+      },
+      "assoc": {
+        "name": "Associativity",
+        "laws": ["assoc_or", "assoc_and"]
+      },
+      "dist": {
+        "name": "Distributivity",
+        "laws": ["dist_and_or", "dist_or_and"]
+      },
+      "identity": {
+        "name": "Identity",
+        "laws": ["identity_or", "identity_and"]
+      },
+      "complement": {
+        "name": "Complement",
+        "laws": ["complement_or", "complement_and"]
+      },
+      "idem": {
+        "name": "Idempotence",
+        "laws": ["idem_or", "idem_and"]
+      },
+      "dem": {
+        "name": "De Morgan's Laws",
+        "laws": ["dem_or", "dem_and"]
+      },
+      "abs": {
+        "name": "Absorption",
+        "laws": ["abs_or", "abs_and"]
+      }
+    },
+    "propositional_logic": {
+      "comm": {
+        "name": "Commutativity",
+        "laws": ["comm_and", "comm_or"]
+      },
+      "assoc": {
+        "name": "Associativity",
+        "laws": ["assoc_and", "assoc_or"]
+      },
+      "dist": {
+        "name": "Distributivity",
+        "laws": ["dist_and_or", "dist_or_and"]
+      },
+      "identity": {
+        "name": "Identity",
+        "laws": ["identity_and", "identity_or"]
+      },
+      "complement": {
+        "name": "Complement",
+        "laws": ["complement_and", "complement_or"]
+      },
+      "idem": {
+        "name": "Idempotence",
+        "laws": ["idem_and", "idem_or"]
+      },
+      "dem": {
+        "name": "De Morgan's Laws",
+        "laws": ["dem_and", "dem_or"]
+      },
+      "abs": {
+        "name": "Absorption",
+        "laws": ["abs_and", "abs_or"]
+      }
+    }
+  }
+}

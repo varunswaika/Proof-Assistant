@@ -1,0 +1,393 @@
+{
+  "set_theory": [
+    {
+      "name": "comm_union",
+      "text": "Commutativity of ∪",
+      "LHS": "x ∪ y",
+      "RHS": "y ∪ x",
+      "level": 1
+    },
+    {
+      "name": "comm_inter",
+      "text": "Commutativity of ∩",
+      "LHS": "x ∩ y",
+      "RHS": "y ∩ x",
+      "level": 1
+    },
+    {
+      "name": "assoc_union",
+      "text": "Associativity of ∪",
+      "LHS": "(x ∪ y) ∪ z",
+      "RHS": "x ∪ (y ∪ z)",
+      "level": 1
+    },
+    {
+      "name": "assoc_inter",
+      "text": "Associativity of ∩",
+      "LHS": "(x ∩ y) ∩ z",
+      "RHS": "x ∩ (y ∩ z)",
+      "level": 1
+    },
+    {
+      "name": "dist_inter_union",
+      "text": "Distributivity of ∩ over ∪",
+      "LHS": "x ∩ (y ∪ z)",
+      "RHS": "(x ∩ y) ∪ (x ∩ z)",
+      "level": 1
+    },
+    {
+      "name": "dist_union_inter",
+      "text": "Distributivity of ∪ over ∩",
+      "LHS": "x ∪ (y ∩ z)",
+      "RHS": "(x ∪ y) ∩ (x ∪ z)",
+      "level": 1
+    },
+    {
+      "name": "identity_union",
+      "text": "Identity of ∪",
+      "LHS": "x ∪ ∅",
+      "RHS": "x",
+      "level": 1
+    },
+    {
+      "name": "identity_inter",
+      "text": "Identity of ∩",
+      "LHS": "x ∩ 𝒰",
+      "RHS": "x",
+      "level": 1
+    },
+    {
+      "name": "complement_union",
+      "text": "Complement with ∪",
+      "LHS": "x ∪ xᶜ",
+      "RHS": "𝒰",
+      "level": 1
+    },
+    {
+      "name": "complement_inter",
+      "text": "Complement with ∩",
+      "LHS": "x ∩ xᶜ",
+      "RHS": "∅",
+      "level": 1
+    },
+    {
+      "name": "def_diff",
+      "text": "Definition",
+      "LHS": "x \\ y",
+      "RHS": "x ∩ yᶜ",
+      "level": 2
+    },
+    {
+      "name": "def_symdiff",
+      "text": "Definition",
+      "LHS": "x ⊕ y",
+      "RHS": "(x ∩ yᶜ) ∪ (xᶜ ∩ y)",
+      "level": 2
+    },
+    {
+      "name": "idem_union",
+      "text": "Idempotence of ∪",
+      "LHS": "x ∪ x",
+      "RHS": "x",
+      "level": 3
+    },
+    {
+      "name": "idem_inter",
+      "text": "Idempotence of ∩",
+      "LHS": "x ∩ x",
+      "RHS": "x",
+      "level": 3
+    },
+    {
+      "name": "dbl_comp",
+      "text": "Double Complement",
+      "LHS": "xᶜᶜ",
+      "RHS": "x",
+      "level": 3
+    },
+    {
+      "name": "dem_union",
+      "text": "De Morgan's over ∪",
+      "LHS": "(x ∪ y)ᶜ",
+      "RHS": "xᶜ ∩ yᶜ",
+      "level": 3
+    },
+    {
+      "name": "dem_inter",
+      "text": "De Morgan's over ∩",
+      "LHS": "(x ∩ y)ᶜ",
+      "RHS": "xᶜ ∪ yᶜ",
+      "level": 3
+    },
+    {
+      "name": "abs_union",
+      "text": "Absorption of ∪",
+      "LHS": "x ∪ (x ∩ y)",
+      "RHS": "x",
+      "level": 3
+    },
+    {
+      "name": "abs_inter",
+      "text": "Absorption of ∩",
+      "LHS": "x ∩ (x ∪ y)",
+      "RHS": "x",
+      "level": 3
+    }
+  ],
+  "boolean_algebra": [
+    {
+      "name": "comm_or",
+      "text": "Commutativity of ∨",
+      "LHS": "x ∨ y",
+      "RHS": "y ∨ x",
+      "level": 1
+    },
+    {
+      "name": "comm_and",
+      "text": "Commutativity of ∧",
+      "LHS": "x ∧ y",
+      "RHS": "y ∧ x",
+      "level": 1
+    },
+    {
+      "name": "assoc_or",
+      "text": "Associativity of ∨",
+      "LHS": "(x ∨ y) ∨ z",
+      "RHS": "x ∨ (y ∨ z)",
+      "level": 1
+    },
+    {
+      "name": "assoc_and",
+      "text": "Associativity of ∧",
+      "LHS": "(x ∧ y) ∧ z",
+      "RHS": "x ∧ (y ∧ z)",
+      "level": 1
+    },
+    {
+      "name": "dist_and_or",
+      "text": "Distributivity of ∧ over ∨",
+      "LHS": "x ∧ (y ∨ z)",
+      "RHS": "(x ∧ y) ∨ (x ∧ z)",
+      "level": 1
+    },
+    {
+      "name": "dist_or_and",
+      "text": "Distributivity of ∨ over ∧",
+      "LHS": "x ∨ (y ∧ z)",
+      "RHS": "(x ∨ y) ∧ (x ∨ z)",
+      "level": 1
+    },
+    {
+      "name": "identity_or",
+      "text": "Identity of ∨",
+      "LHS": "x ∨ 0",
+      "RHS": "x",
+      "level": 1
+    },
+    {
+      "name": "identity_and",
+      "text": "Identity of ∧",
+      "LHS": "x ∧ 1",
+      "RHS": "x",
+      "level": 1
+    },
+    {
+      "name": "complement_or",
+      "text": "Complement with ∨",
+      "LHS": "x ∨ x'",
+      "RHS": "1",
+      "level": 1
+    },
+    {
+      "name": "complement_and",
+      "text": "Complement with ∧",
+      "LHS": "x ∧ x'",
+      "RHS": "0",
+      "level": 1
+    },
+    {
+      "name": "idem_or",
+      "text": "Idempotence of ∨",
+      "LHS": "x ∨ x",
+      "RHS": "x",
+      "level": 3
+    },
+    {
+      "name": "idem_and",
+      "text": "Idempotence of ∧",
+      "LHS": "x ∧ x",
+      "RHS": "x",
+      "level": 3
+    },
+    {
+      "name": "dbl_comp",
+      "text": "Double Complement",
+      "LHS": "x''",
+      "RHS": "x",
+      "level": 3
+    },
+    {
+      "name": "dem_or",
+      "text": "De Morgan's over ∨",
+      "LHS": "(x ∨ y)'",
+      "RHS": "x' ∧ y'",
+      "level": 3
+    },
+    {
+      "name": "dem_and",
+      "text": "De Morgan's over ∧",
+      "LHS": "(x ∧ y)'",
+      "RHS": "x' ∨ y'",
+      "level": 3
+    },
+    {
+      "name": "abs_or",
+      "text": "Absorption of ∨",
+      "LHS": "x ∨ (x ∧ y)",
+      "RHS": "x",
+      "level": 3
+    },
+    {
+      "name": "abs_and",
+      "text": "Absorption of ∧",
+      "LHS": "x ∧ (x ∨ y)",
+      "RHS": "x",
+      "level": 3
+    }
+  ],
+  "propositional_logic": [
+    {
+      "name": "comm_and",
+      "text": "Commutativity of ∧",
+      "LHS": "p ∧ q",
+      "RHS": "q ∧ p",
+      "level": 1
+    },
+    {
+      "name": "comm_or",
+      "text": "Commutativity of ∨",
+      "LHS": "p ∨ q",
+      "RHS": "q ∨ p",
+      "level": 1
+    },
+    {
+      "name": "assoc_and",
+      "text": "Associativity of ∧",
+      "LHS": "(p ∧ q) ∧ r",
+      "RHS": "p ∧ (q ∧ r)",
+      "level": 1
+    },
+    {
+      "name": "assoc_or",
+      "text": "Associativity of ∨",
+      "LHS": "(p ∨ q) ∨ r",
+      "RHS": "p ∨ (q ∨ r)",
+      "level": 1
+    },
+    {
+      "name": "dist_and_or",
+      "text": "Distributivity of ∧ over ∨",
+      "LHS": "p ∧ (q ∨ r)",
+      "RHS": "(p ∧ q) ∨ (p ∧ r)",
+      "level": 1
+    },
+    {
+      "name": "dist_or_and",
+      "text": "Distributivity of ∨ over ∧",
+      "LHS": "p ∨ (q ∧ r)",
+      "RHS": "(p ∨ q) ∧ (p ∨ r)",
+      "level": 1
+    },
+    {
+      "name": "identity_and",
+      "text": "Identity of ∧",
+      "LHS": "p ∧ ⊤",
+      "RHS": "p",
+      "level": 1
+    },
+    {
+      "name": "identity_or",
+      "text": "Identity of ∨",
+      "LHS": "p ∨ ⊥",
+      "RHS": "p",
+      "level": 1
+    },
+    {
+      "name": "complement_and",
+      "text": "Contradiction",
+      "LHS": "p ∧ ¬p",
+      "RHS": "⊥",
+      "level": 1
+    },
+    {
+      "name": "complement_or",
+      "text": "Excluded Middle",
+      "LHS": "p ∨ ¬p",
+      "RHS": "⊤",
+      "level": 1
+    },
+    {
+      "name": "impl_def",
+      "text": "Definition",
+      "LHS": "p → q",
+      "RHS": "¬p ∨ q",
+      "level": 2
+    },
+    {
+      "name": "bicond_def",
+      "text": "Definition",
+      "LHS": "p ↔ q",
+      "RHS": "(p → q) ∧ (q → p)",
+      "level": 2
+    },
+    {
+      "name": "idem_and",
+      "text": "Idempotence of ∧",
+      "LHS": "p ∧ p",
+      "RHS": "p",
+      "level": 3
+    },
+    {
+      "name": "idem_or",
+      "text": "Idempotence of ∨",
+      "LHS": "p ∨ p",
+      "RHS": "p",
+      "level": 3
+    },
+    {
+      "name": "dbl_neg",
+      "text": "Double Negation",
+      "LHS": "¬¬p",
+      "RHS": "p",
+      "level": 3
+    },
+    {
+      "name": "dem_and",
+      "text": "De Morgan's over ∧",
+      "LHS": "¬(p ∧ q)",
+      "RHS": "¬p ∨ ¬q",
+      "level": 3
+    },
+    {
+      "name": "dem_or",
+      "text": "De Morgan's over ∨",
+      "LHS": "¬(p ∨ q)",
+      "RHS": "¬p ∧ ¬q",
+      "level": 3
+    },
+    {
+      "name": "abs_and",
+      "text": "Absorption of ∧",
+      "LHS": "p ∧ (p ∨ q)",
+      "RHS": "p",
+      "level": 3
+    },
+    {
+      "name": "abs_or",
+      "text": "Absorption of ∨",
+      "LHS": "p ∨ (p ∧ q)",
+      "RHS": "p",
+      "level": 3
+    }
+  ]
+}
