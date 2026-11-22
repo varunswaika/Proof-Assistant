@@ -1,11 +1,24 @@
-# UNSW Proof Assistant
+# Proof Assistant (COMP9020 prototype)
 
-A web-based educational platform for learning and practicing formal mathematical proof construction. Designed for COMP9020 Foundations of Computer Science at UNSW.
+A web app for practising formal proofs step by step: a student picks a law, applies it to the
+current line, and the app checks each rewrite. It covers set theory, Boolean algebra and
+propositional logic, renders everything in LaTeX, works offline, and has an admin side for
+creating accounts, editing problems and theories, and emailing first-time passwords.
 
-![Version](https://img.shields.io/badge/version-6.0-blue)
-![License](https://img.shields.io/badge/license-MIT-green)
+## Why it exists
 
----
+Students in COMP9020 Foundations of Computer Science at UNSW often find proofs hard to start and
+hard to check on their own. This app gives instant feedback on every step, so a student can try a
+proof, see exactly where it breaks, and try again without waiting for a tutor. I used it alongside
+my COMP9020 tutoring, together with the practice sheets in `Additional/Sheets`.
+
+**Status: earlier prototype, no longer developed.** This is version 6 (Vue front end, Flask back
+end), built during my UNSW Master of IT project courses in 2025. Its successor, Proofwork, is a
+rewrite with a Go kernel and a SvelteKit client and is not public yet.
+
+**Context:** UNSW Master of IT, COMP9991/COMP9993 project, 2025. Not an official UNSW product.
+
+**Tech:** Vue 3, Pinia, Vite, KaTeX; Python, Flask, SQLite, APScheduler.
 
 ## Features
 
@@ -288,19 +301,11 @@ MIT License - see LICENSE file for details
 
 ---
 
-## Project Status
+## Project status
 
-✅ **Production Ready**
-
-This application is fully functional and ready for deployment in educational environments.
-
-- ✅ Complete authentication system
-- ✅ Offline support with sync
-- ✅ Admin interface
-- ✅ Email integration
-- ✅ Print/export functionality
-- ✅ Comprehensive documentation
-- ✅ Production deployment guide
+Archived prototype. It was used with a COMP9020 tutorial class; new work happens in its
+successor, Proofwork. Secrets (admin password, SMTP login) are read from `.env`, which is
+git-ignored: copy `.env.example` and `backend/.env.example` to start.
 
 ---
 
