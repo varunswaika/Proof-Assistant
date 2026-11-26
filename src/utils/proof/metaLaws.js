@@ -15,7 +15,7 @@
  */
 
 import { AST } from './ast.js';
-import { Parser } from './parser.js';
+import { Parser } from './Parser.js';
 
 /**
  * Meta-level transformation laws for deriving new laws from proven laws.

@@ -29,7 +29,7 @@
  */
 
 import katex from 'katex';
-import { Parser } from './proof/parser.js';
+import { Parser } from './proof/Parser.js';
 
 /**
  * Singleton parser instance for converting expressions.

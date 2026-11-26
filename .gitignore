@@ -69,3 +69,15 @@ htmlcov/
 
 # Runtime data (never commit)
 backend/email_queue.json
+
+# Shared template
+target/
+.lake/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+*.aux
+*.fdb_latexmk
+*.fls
+*.synctex.gz

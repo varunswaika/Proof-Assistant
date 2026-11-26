@@ -20,7 +20,7 @@
  */
 
 import { AST } from './ast.js';
-import { Parser } from './parser.js';
+import { Parser } from './Parser.js';
 
 /**
  * Pattern matcher for validating rule-based transformations.

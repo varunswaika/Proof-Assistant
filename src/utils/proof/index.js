@@ -15,6 +15,6 @@
  */
 
 export { AST } from './ast.js';
-export { Parser } from './parser.js';
-export { PatternMatcher } from './patternMatcher.js';
+export { Parser } from './Parser.js';
+export { PatternMatcher } from './PatternMatcher.js';
 export { MetaLaws } from './metaLaws.js';

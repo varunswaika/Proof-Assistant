@@ -286,7 +286,7 @@ See [docs/TROUBLESHOOTING.md](./docs/TROUBLESHOOTING.md) for solutions to:
 
 ---
 
-## License
+## Licence
 
 MIT License - see LICENSE file for details
 
@@ -301,9 +301,11 @@ MIT License - see LICENSE file for details
 
 ---
 
-## Project status
+## Status
 
-Archived prototype. It was used with a COMP9020 tutorial class; new work happens in its
+Finished prototype, as of 26 November 2026. There are no automated tests; `make check` builds the front end and compiles the back end. See [STATUS.md](STATUS.md).
+
+It was used with a COMP9020 tutorial class; new work happens in its
 successor, Proofwork. Secrets (admin password, SMTP login) are read from `.env`, which is
 git-ignored: copy `.env.example` and `backend/.env.example` to start.
 
