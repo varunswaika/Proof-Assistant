@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/banner.png" alt="Pixel art: ticked proof steps join into one conclusion, marked with a green check" width="100%"></p>
+
 # Proof Assistant (COMP9020 prototype)
 
 A web app for practising formal proofs step by step: a student picks a law, applies it to the
