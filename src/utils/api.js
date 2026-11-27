@@ -138,7 +138,8 @@ async function triggerAutoSync() {
  */
 export async function fetchStatic(path) {
   try {
-    const response = await fetch(path);
+    // Public files live under the build's base path (for example /Proof-Assistant/).
+    const response = await fetch(import.meta.env.BASE_URL + path.replace(/^\//, ''));
 
     if (!response.ok) {
       throw new Error(`Failed to fetch ${path}: ${response.status}`);
