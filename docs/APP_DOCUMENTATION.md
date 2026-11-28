@@ -697,7 +697,7 @@ CREATE TABLE custom_proofs (
     "border-radius": "5px",           // UI border radius
     "3d-shadows": true,               // 3D shadows vs flat
     colors: {
-      primary: "#ffd23f",              // Main colour (sunflower)
+      primary: "#f2a922",              // Main colour (frame line)
       secondary: "#3b2a1a",            // Second colour (ink)
       background: "#fffbf0",           // Background colour (cream)
       text: "#3b2a1a",                 // Text colour (ink)
