@@ -225,22 +225,6 @@ cat vite.config.js
 
 ---
 
-### Missing Environment Variables
-
-**Problem**: `import.meta.env.BASE_URL` is undefined
-
-**Solution**:
-
-```bash
-# Set BASE_PATH before build
-BASE_PATH=/ npm run build
-
-# Or for subpath
-BASE_PATH=/proof-assistant npm run build
-```
-
----
-
 ### Assets Not Loading After Build
 
 **Problem**: 404 errors for JS/CSS files after deployment
@@ -252,9 +236,7 @@ BASE_PATH=/proof-assistant npm run build
    ls -la dist/assets/
    ```
 
-2. **Verify base path matches deployment**:
-   - If deploying at `/proof-assistant`, must build with `BASE_PATH=/proof-assistant`
-   - Frontend base must match Nginx location
+2. **Check the paths are relative**: `dist/index.html` should load `./assets/...`. The build uses relative paths, so it works at any path.
 
 3. **Check Nginx configuration**:
    ```nginx
@@ -610,9 +592,8 @@ python -m backend.app
 
 **Solutions**:
 
-1. **Verify matching BASE_PATH**:
+1. **Verify matching paths**:
    - `.env`: `BASE_PATH=/proof-assistant`
-   - Build: `BASE_PATH=/proof-assistant npm run build`
    - Nginx: `location /proof-assistant/`
 
 2. **Check Nginx trailing slashes**:
@@ -628,9 +609,8 @@ python -m backend.app
    }
    ```
 
-3. **Rebuild frontend with correct BASE_PATH**:
+3. **Restart the back end after changing `.env`**:
    ```bash
-   BASE_PATH=/proof-assistant npm run build
    sudo systemctl restart proof-assistant
    ```
 
@@ -682,7 +662,7 @@ journalctl -u proof-assistant -n 100
 
 1. Check [GitHub Issues](https://github.com/your-repo/issues)
 2. Review [API_REFERENCE.md](./API_REFERENCE.md) for endpoint details
-3. Consult [DEPLOYMENT.md](./DEPLOYMENT.md) for configuration
+3. Consult [DEPLOYMENT_GUIDE.md](./DEPLOYMENT_GUIDE.md) for configuration
 4. Enable debug logging and collect error messages
 5. Check browser console for frontend errors (F12)
 

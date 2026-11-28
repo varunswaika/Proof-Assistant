@@ -5,9 +5,9 @@ import { resolve } from 'path'
 export default defineConfig({
   plugins: [vue()],
 
-  // Base path for deployment (e.g., /proof-assistant/)
-  // This MUST match the BASE_PATH in .env and nginx proxy path
-  base: process.env.BASE_PATH || '/',
+  // Relative paths, so one build works at any path: GitHub Pages, a
+  // subpath behind nginx, or the root of the Flask server.
+  base: './',
 
   resolve: {
     alias: {

@@ -206,7 +206,11 @@ export async function apiRequest(endpoint, options = {}) {
   const authStore = useAuthStore();
   const configStore = useConfigStore();
 
-  const url = configStore.baseURL + endpoint;
+  // Without a set base URL, the API is found relative to the page, under
+  // whatever path the app is served from.
+  const url = configStore.baseURL
+    ? configStore.baseURL + endpoint
+    : import.meta.env.BASE_URL + endpoint.replace(/^\//, '');
 
   const headers = {
     'Content-Type': 'application/json',
@@ -562,6 +566,30 @@ export async function resetMasterPassword(zid) {
  */
 export async function deleteUser(zid) {
   return adminRequest(`/api/admin/user/${zid}`, { method: 'DELETE' })
+}
+
+/**
+ * Gets the saved SMTP settings. Requires admin authentication.
+ *
+ * @async
+ * @returns {Promise<Object|null>} Response with a config object
+ */
+export async function getSmtpConfig() {
+  return adminRequest('/api/admin/smtp-config', { method: 'GET' })
+}
+
+/**
+ * Saves the SMTP settings. Requires admin authentication.
+ *
+ * @async
+ * @param {Object} smtpConfig - smtp_server, smtp_port, smtp_user, smtp_password
+ * @returns {Promise<Object|null>} Response with a success flag
+ */
+export async function saveSmtpConfig(smtpConfig) {
+  return adminRequest('/api/admin/smtp-config', {
+    method: 'POST',
+    body: JSON.stringify(smtpConfig)
+  })
 }
 
 /**

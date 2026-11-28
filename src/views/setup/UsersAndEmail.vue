@@ -265,7 +265,7 @@ import Button from '@/components/Button.vue'
 import Input from '@/components/Input.vue'
 import Accordion from '@/components/Accordion.vue'
 import { useAlert } from '@/composables/useAlert'
-import { createUsers as apiCreateUsers, getAllUsers, resetMasterPassword, deleteUser as apiDeleteUser, sendTestEmail, sendBulkEmails } from '@/utils/api'
+import { createUsers as apiCreateUsers, getAllUsers, resetMasterPassword, deleteUser as apiDeleteUser, sendTestEmail, sendBulkEmails, getSmtpConfig, saveSmtpConfig } from '@/utils/api'
 
 const { showAlert, showConfirm } = useAlert()
 
@@ -561,11 +561,7 @@ function formatDate(isoString) {
 // Email Methods
 async function loadSmtpConfig() {
   try {
-    const result = await fetch('/api/admin/smtp-config', {
-      headers: {
-        'X-Admin-Password': sessionStorage.getItem('admin_password')
-      }
-    }).then(r => r.json())
+    const result = await getSmtpConfig()
 
     if (result && result.success && result.config) {
       smtp.value.server = result.config.smtp_server || ''
@@ -587,19 +583,12 @@ async function saveSmtpSettings() {
   isSavingSmtp.value = true
 
   try {
-    const result = await fetch('/api/admin/smtp-config', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'X-Admin-Password': sessionStorage.getItem('admin_password')
-      },
-      body: JSON.stringify({
-        smtp_server: smtp.value.server,
-        smtp_port: smtp.value.port,
-        smtp_user: smtp.value.user,
-        smtp_password: smtp.value.password
-      })
-    }).then(r => r.json())
+    const result = await saveSmtpConfig({
+      smtp_server: smtp.value.server,
+      smtp_port: smtp.value.port,
+      smtp_user: smtp.value.user,
+      smtp_password: smtp.value.password
+    })
 
     if (result && result.success) {
       showAlert('SMTP settings saved successfully!', { variant: 'success', title: 'Saved' })

@@ -8,7 +8,7 @@
           <div class="header-left flex items-center gap-md flex-1">
           <template v-if="configStore.get('ui.logo')">
             <div v-if="configStore.get('ui.logo-path')" class="logo">
-              <img :src="`/${configStore.get('ui.logo-path')}`" alt="Logo" />
+              <img :src="configStore.get('ui.logo-path')" alt="Logo" />
             </div>
             <div v-else class="logo logo-placeholder">
               <font-awesome-icon :icon="['far', 'square']" />

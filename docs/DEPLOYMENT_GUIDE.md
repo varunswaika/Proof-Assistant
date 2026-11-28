@@ -211,14 +211,7 @@ npm run build
 
 ### Subpath Deployment
 
-If deploying at a subpath (e.g., `/proof-assistant`):
-
-```bash
-# Set BASE_PATH in .env
-BASE_PATH=/proof-assistant npm run build
-```
-
-**Important**: Must match your Nginx configuration!
+If deploying at a subpath (e.g., `/proof-assistant`), set `BASE_PATH=/proof-assistant` in `.env` to match your Nginx location. The front-end build uses relative paths, so it needs no change.
 
 ---
 
