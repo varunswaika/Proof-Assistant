@@ -658,13 +658,13 @@ location ~* \.(js|css|png|jpg|jpeg|gif|ico|svg|woff|woff2)$ {
 }
 ```
 
-### Database Optimization
+### Database Optimisation
 
 ```bash
 # Vacuum database (reclaim space)
 sqlite3 backend/proofs.db "VACUUM;"
 
-# Analyze for query optimization
+# Analyse for query optimisation
 sqlite3 backend/proofs.db "ANALYZE;"
 ```
 

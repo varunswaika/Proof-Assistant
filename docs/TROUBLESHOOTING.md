@@ -111,7 +111,7 @@ python -m backend.app
 
 ---
 
-### Database Initialization Fails
+### Database Initialisation Fails
 
 **Problem**: Error creating database tables
 
@@ -483,7 +483,7 @@ python -m backend.app
    grep -i "slow" backend/logs/app.log
    ```
 
-2. **Optimize database**:
+2. **Optimise database**:
    ```bash
    sqlite3 backend/proofs.db "VACUUM;"
    sqlite3 backend/proofs.db "ANALYZE;"

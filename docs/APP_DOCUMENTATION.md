@@ -32,7 +32,7 @@ Educational Technology / Mathematics / Computer Science Education
 - Support multiple proof systems (Set Theory, Boolean Algebra, Propositional Logic)
 - Provide immediate validation and feedback
 - Allow custom proof creation and law reuse
-- Enable offline work with automatic synchronization
+- Enable offline work with automatic synchronisation
 - Facilitate grading and assessment through structured proofs
 
 ---
@@ -111,7 +111,7 @@ Educational Technology / Mathematics / Computer Science Education
 - Password recovery via email
 
 #### 2. Problem Dashboard
-- Browse proof problems organized by week or theory
+- Browse proof problems organised by week or theory
 - View completion status and statistics
 - Search and filter problems
 - Track progress across multiple theories
@@ -136,7 +136,7 @@ Educational Technology / Mathematics / Computer Science Education
 
 #### 5. Offline Support
 - Full offline capability
-- Automatic synchronization when online
+- Automatic synchronisation when online
 - Background sync with retry logic
 - Visual feedback for offline/online status
 - Conflict resolution by timestamp
@@ -172,11 +172,11 @@ Educational Technology / Mathematics / Computer Science Education
 - Template-based emails
 
 #### 4. Configuration Editors
-- **Config Editor**: UI settings, colors, branding
+- **Config Editor**: UI settings, colours, branding
 - **Theories Editor**: Define proof systems and operators
 - **Rules Editor**: Manage laws and rules per theory
 - **Problems Editor**: Create and edit problem sets
-- **Merge Laws Editor**: Configure meta-law behavior
+- **Merge Laws Editor**: Configure meta-law behaviour
 
 #### 5. Password Recovery
 - Admin can reset master passwords
@@ -323,7 +323,7 @@ V6/
 - **Purpose**: Print-ready proof view
 - **Features**:
   - Clean, formatted proof display
-  - Optimized for printing
+  - Optimised for printing
   - Shows all steps with justifications
   - Includes student info and problem details
 - **Location**: `src/views/ProofPrint.vue`
@@ -425,7 +425,7 @@ V6/
 - Math symbol picker
 - Theory-specific symbols
 - Click to insert
-- Category organization
+- Category organisation
 
 ### Backend Components
 
@@ -438,7 +438,7 @@ V6/
   - Error handlers (404, 500)
   - Admin password banner display
   - Logging configuration
-  - Database initialization
+  - Database initialisation
 - **Port**: 40000 (configurable via .env)
 - **Location**: `backend/app.py`
 
@@ -657,7 +657,7 @@ CREATE TABLE custom_proofs (
 }
 ```
 
-**Rule Levels** (Pedagogical Organization):
+**Rule Levels** (Pedagogical Organisation):
 - **Level 0**: Given/Axiom rules specific to a problem (e.g., "A and B are disjoint")
 - **Level 1**: Fundamental laws (commutativity, associativity, distributivity, identity, complement)
 - **Level 2**: Definition laws (definitions of derived operators like →, ↔, \, ⊕)
@@ -1330,7 +1330,7 @@ This application uses a unique **dual password system** designed for educational
 - **Purpose**: Permanent, recoverable password for support
 - **Can Be**: Emailed to students, reset by admin
 - **Cannot Be**: Changed by students
-- **Security Trade-off**: Recoverability prioritized over hashing
+- **Security Trade-off**: Recoverability prioritised over hashing
 
 #### User Password
 - **Optional**: Students can set after first login
@@ -1472,7 +1472,7 @@ def require_auth(f):
 
 ## State Management
 
-The application uses **Pinia** (Vue 3's official state management library) with five specialized stores:
+The application uses **Pinia** (Vue 3's official state management library) with five specialised stores:
 
 ### Store Architecture Overview
 
@@ -1566,7 +1566,7 @@ The application uses **Pinia** (Vue 3's official state management library) with 
 
 **Key Features**:
 - **Dynamic CSS Variables**: Generates CSS variables from config
-- **Color Manipulation**: Calculates light/dark variants
+- **Colour Manipulation**: Calculates light/dark variants
 - **3D Styles**: Conditional shadow generation
 - **Theory Lookup**: Fast theory retrieval by ID
 
@@ -1582,7 +1582,7 @@ The application uses **Pinia** (Vue 3's official state management library) with 
 }
 ```
 
-**Initialization**: Called in `main.js` before app mount
+**Initialisation**: Called in `main.js` before app mount
 
 ---
 
@@ -1613,7 +1613,7 @@ The application uses **Pinia** (Vue 3's official state management library) with 
 
 ### proofStore (`stores/proof.js`)
 
-**Purpose**: Proof data management and synchronization
+**Purpose**: Proof data management and synchronisation
 
 **Complexity**: ~1050 lines (most complex store)
 
@@ -1684,7 +1684,7 @@ If offline: mark needsSync
 
 ### syncStore (`stores/sync.js`)
 
-**Purpose**: Offline synchronization queue
+**Purpose**: Offline synchronisation queue
 
 **State**:
 ```javascript
@@ -2065,14 +2065,14 @@ if (local.last_updated > remote.last_updated) {
 **Process**:
 ```javascript
 1. Load config.json
-2. Extract colors
+2. Extract colours
 3. Calculate variants (light/dark)
 4. Generate CSS variables
 5. Apply to document root
 6. Components use CSS variables
 ```
 
-**Color Manipulation**:
+**Colour Manipulation**:
 ```javascript
 function lighten(color, amount) {
   // Convert hex to HSL
@@ -2120,8 +2120,8 @@ function darken(color, amount) {
 **Benefits**:
 - No CSS rebuilds needed
 - Live theme switching
-- Consistent colors across app
-- Easy customization
+- Consistent colours across app
+- Easy customisation
 
 ---
 
@@ -2373,7 +2373,7 @@ The **UNSW Proof Assistant** is a sophisticated educational platform that demons
 
 ### Future Enhancements (Potential)
 - Real-time collaboration
-- Proof visualization (graph view)
+- Proof visualisation (graph view)
 - Intelligent hints system
 - Mobile app (React Native)
 - Export to PDF/LaTeX
@@ -2394,7 +2394,7 @@ This documentation has been verified against the actual source code. Key clarifi
 4. **Problem fields**: Actual fields are `week`, `number`, `theory`, `name`, `description`, `LHS`, `RHS`, `hints`, `custom`, `meta`, `rules`
 
 ### Rule Level System
-The `level` field in rules is a **pedagogical organization system**, not arbitrary complexity:
+The `level` field in rules is a **pedagogical organisation system**, not arbitrary complexity:
 - **Level 0**: Problem-specific given/axiom rules
 - **Level 1**: Fundamental laws (commutativity, associativity, distributivity, identity, complement)
 - **Level 2**: Definition laws for derived operators (→, ↔, \, ⊕)

@@ -736,7 +736,7 @@ Get or update problem definitions.
 Get or update default rules per theory.
 
 **Authentication**: Admin password header
-**Structure**: Rules object organized by theory
+**Structure**: Rules object organised by theory
 
 ---
 
