@@ -679,7 +679,7 @@ Get application configuration.
     "navbar": true,
     "logo": true,
     "colors": {
-      "primary": "#FFC500",
+      "primary": "#ffd23f",
       ...
     }
   },

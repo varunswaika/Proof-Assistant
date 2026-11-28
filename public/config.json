@@ -10,12 +10,12 @@
     "border-radius": "0px",
     "3d-shadows": false,
     "colors": {
-      "primary": "#FFC500",
-      "secondary": "#522E92",
-      "background": "#ffffff",
-      "text": "#333333",
-      "success": "#16a34a",
-      "error": "#dc2626"
+      "primary": "#ffd23f",
+      "secondary": "#3b2a1a",
+      "background": "#fffbf0",
+      "text": "#3b2a1a",
+      "success": "#3d6f48",
+      "error": "#9b3f36"
     }
   },
   "playground": {

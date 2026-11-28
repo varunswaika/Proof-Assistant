@@ -697,12 +697,12 @@ CREATE TABLE custom_proofs (
     "border-radius": "5px",           // UI border radius
     "3d-shadows": true,               // 3D shadows vs flat
     colors: {
-      primary: "#FFC500",              // Primary color (UNSW yellow)
-      secondary: "#522E92",            // Secondary color (UNSW purple)
-      background: "#ffffff",           // Background color
-      text: "#333333",                 // Text color
-      success: "#16a34a",              // Success color
-      error: "#dc2626"                 // Error color
+      primary: "#ffd23f",              // Main colour (sunflower)
+      secondary: "#3b2a1a",            // Second colour (ink)
+      background: "#fffbf0",           // Background colour (cream)
+      text: "#3b2a1a",                 // Text colour (ink)
+      success: "#3d6f48",              // Success colour
+      error: "#9b3f36"                 // Error colour
     }
   },
 
