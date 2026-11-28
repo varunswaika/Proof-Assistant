@@ -33,8 +33,8 @@ logger = logging.getLogger(__name__)
 load_dotenv()
 
 PROJECT_ROOT = Path(__file__).parent.parent
-# Use PUBLIC_DIR from .env (same as app.py), default to 'public' if not set
-PUBLIC_DIR = str(PROJECT_ROOT / os.getenv("PUBLIC_DIR", "public"))
+# Use PUBLIC_DIR from .env (same as app.py), default to 'dist' if not set
+PUBLIC_DIR = str(PROJECT_ROOT / os.getenv("PUBLIC_DIR", "dist"))
 
 try:
     with open(Path(PUBLIC_DIR) / 'theories.json') as f:

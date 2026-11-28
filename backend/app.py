@@ -35,7 +35,7 @@ CORS_ORIGINS = os.getenv("CORS_ORIGINS", "*")
 RATE_LIMIT_DEFAULT = os.getenv("RATE_LIMIT_DEFAULT", "100 per minute")
 RATE_LIMIT_ADMIN = os.getenv("RATE_LIMIT_ADMIN", "10 per minute")
 LOG_LEVEL = os.getenv("LOG_LEVEL", "INFO").upper()
-PUBLIC_DIR = str(PROJECT_ROOT / os.getenv("PUBLIC_DIR", "public"))
+PUBLIC_DIR = str(PROJECT_ROOT / os.getenv("PUBLIC_DIR", "dist"))
 RATE_LIMIT_ENABLED = True
 
 # Base path for subpath deployment (e.g., /proof-assistant)

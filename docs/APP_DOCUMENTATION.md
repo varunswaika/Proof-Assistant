@@ -2316,11 +2316,11 @@ def serve_static(filename):
 ```
 Request: GET /dashboard
     ↓
-Try to find file: public/dashboard
+Try to find file: dist/dashboard
     ↓
 File not found
     ↓
-Serve: public/index.html
+Serve: dist/index.html
     ↓
 Vue Router handles /dashboard route
     ↓
