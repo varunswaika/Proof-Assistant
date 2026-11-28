@@ -420,7 +420,7 @@ watch(localConfig, (newValue) => {
 }
 
 .help-icon:hover {
-  color: var(--color-primary);
+  color: var(--color-text);
 }
 
 .color-cell {

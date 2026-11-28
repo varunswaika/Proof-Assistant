@@ -591,7 +591,7 @@ watch(localProblems, (newValue) => {
 }
 
 .help-icon:hover {
-  color: var(--color-primary);
+  color: var(--color-text);
 }
 
 .symbols-cell {

@@ -273,7 +273,7 @@ const handleClose = () => {
 }
 
 .law-checkbox .checked {
-  color: var(--border-primary);
+  color: var(--color-success);
 }
 
 .law-name {

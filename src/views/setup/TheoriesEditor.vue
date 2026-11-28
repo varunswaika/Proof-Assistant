@@ -278,6 +278,6 @@ code {
 }
 
 .help-icon:hover {
-  color: var(--color-primary);
+  color: var(--color-text);
 }
 </style>

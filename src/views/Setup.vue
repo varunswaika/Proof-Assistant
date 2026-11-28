@@ -370,6 +370,6 @@ onMounted(async () => {
 }
 
 .setup-view :deep(.help-icon:hover) {
-  color: var(--color-primary);
+  color: var(--color-secondary);
 }
 </style>

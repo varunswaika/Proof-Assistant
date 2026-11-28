@@ -751,7 +751,7 @@ This is an automated email. Please do not reply.`
 }
 
 .info-box {
-  color: var(--color-primary);
+  color: var(--color-text);
   border: var(--border-width) solid var(--color-primary);
 }
 
