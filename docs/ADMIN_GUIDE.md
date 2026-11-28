@@ -2,7 +2,7 @@
 
 A comprehensive setup and administration system for the UNSW Proof Assistant.
 
-## 🔐 Admin System
+## Admin System
 
 ### First Run
 
@@ -36,7 +36,7 @@ python -m backend.app
 - To regenerate: delete `ADMIN_PASSWORD=` line from `.env` and restart backend
 - `.env` file is already in `.gitignore`
 
-## 👥 User Management
+## User Management
 
 ### Authentication System
 
@@ -61,7 +61,7 @@ Students can login with:
 
 If students forget their custom password, they use master password or contact lecturer.
 
-## 📧 Email Configuration
+## Email Configuration
 
 ### SMTP Settings (Outlook Example)
 
@@ -85,7 +85,7 @@ SMTP Password: <Outlook App Password>
 3. Confirm test received
 4. Bulk send to all students
 
-## 🛠️ Setup Routes
+## Setup Routes
 
 All routes require `X-Admin-Password` header.
 
@@ -122,7 +122,7 @@ PUT /api/setup/default-rules
 { "rules": {...} }
 ```
 
-## 👤 Admin User Management
+## Admin User Management
 
 ### Create Users
 
@@ -170,7 +170,7 @@ DELETE /api/admin/user/:zid
 Headers: X-Admin-Password: your_password
 ```
 
-## 📨 Email Routes
+## Email Routes
 
 ### Send Test Email
 
@@ -221,7 +221,7 @@ IMPORTANT:
 - Contact lecturer if you need help
 ```
 
-## 🔒 Security Features
+## Security Features
 
 - **Auto-generated admin password** (12 characters)
 - **Rate limiting** on admin verification (10/min)
@@ -230,7 +230,7 @@ IMPORTANT:
 - **Header-based auth** (X-Admin-Password)
 - **Failed attempt logging**
 
-## 📁 File Structure
+## File Structure
 
 ```
 backend/
@@ -249,7 +249,7 @@ public/
 └── default-rules.json         # Default rules per theory
 ```
 
-## 🚀 Quick Start
+## Quick Start
 
 ### 1. Install Dependencies
 
@@ -290,7 +290,7 @@ http://localhost:40000
 
 Login with zID + master password.
 
-## 🎯 Frontend Integration
+## Frontend Integration
 
 The frontend `/setup` route handles all admin operations through the API.
 
@@ -302,7 +302,7 @@ headers: {
 }
 ```
 
-## 📝 Notes
+## Notes
 
 - Admin password is required for ALL admin/setup operations
 - Master passwords are permanently recoverable (stored as plain text for recovery)
@@ -311,7 +311,7 @@ headers: {
 - Rate limiting prevents brute force on admin verification
 - All user data deleted when user is removed
 
-## 🔗 API Reference
+## API Reference
 
 Full API documentation available at runtime when server is running.
 

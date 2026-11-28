@@ -507,13 +507,13 @@ sudo ufw status
 
 ### 3. Application Security
 
-- ✅ Change default admin password immediately
-- ✅ Use strong CORS origins (no wildcards in production)
-- ✅ Enable HTTPS only (no HTTP in production)
-- ✅ Keep dependencies updated
-- ✅ Monitor logs for suspicious activity
-- ✅ Implement rate limiting (already configured)
-- ✅ Regular security audits
+- Change default admin password immediately
+- Use strong CORS origins (no wildcards in production)
+- Enable HTTPS only (no HTTP in production)
+- Keep dependencies updated
+- Monitor logs for suspicious activity
+- Implement rate limiting (already configured)
+- Regular security audits
 
 ### 4. Environment Variables
 

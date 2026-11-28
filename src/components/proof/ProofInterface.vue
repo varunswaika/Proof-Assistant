@@ -389,7 +389,7 @@ const checkCompletion = () => {
 
   if (finalAST && targetAST && matcher.equals(finalAST, targetAST)) {
     completed.value = true;
-    setStatusMessage('success', 'Proof completed! 🎉');
+    setStatusMessage('success', 'Proof completed!');
     emit('complete', {
       steps: steps.value,
       completed: true,
