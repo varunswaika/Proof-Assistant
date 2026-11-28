@@ -118,42 +118,42 @@
         <table>
           <tbody>
             <tr>
-              <td>Primary Color</td>
+              <td>Primary Colour</td>
               <td class="color-cell">
                 <input type="color" v-model="localConfig.ui.colors.primary" @change="applyStyles" />
                 <Input v-model="localConfig.ui.colors.primary" type="text" />
               </td>
             </tr>
             <tr>
-              <td>Secondary Color</td>
+              <td>Secondary Colour</td>
               <td class="color-cell">
                 <input type="color" v-model="localConfig.ui.colors.secondary" @change="applyStyles" />
                 <Input v-model="localConfig.ui.colors.secondary" type="text" />
               </td>
             </tr>
             <tr>
-              <td>Success Color</td>
+              <td>Success Colour</td>
               <td class="color-cell">
                 <input type="color" v-model="localConfig.ui.colors.success" @change="applyStyles" />
                 <Input v-model="localConfig.ui.colors.success" type="text" />
               </td>
             </tr>
             <tr>
-              <td>Error Color</td>
+              <td>Error Colour</td>
               <td class="color-cell">
                 <input type="color" v-model="localConfig.ui.colors.error" @change="applyStyles" />
                 <Input v-model="localConfig.ui.colors.error" type="text" />
               </td>
             </tr>
             <tr>
-              <td>Background Color</td>
+              <td>Background Colour</td>
               <td class="color-cell">
                 <input type="color" v-model="localConfig.ui.colors.background" @change="applyStyles" />
                 <Input v-model="localConfig.ui.colors.background" type="text" />
               </td>
             </tr>
             <tr>
-              <td>Text Color</td>
+              <td>Text Colour</td>
               <td class="color-cell">
                 <input type="color" v-model="localConfig.ui.colors.text" @change="applyStyles" />
                 <Input v-model="localConfig.ui.colors.text" type="text" />
@@ -330,7 +330,7 @@ const toggleShadows = () => {
 const showHelp = async (topic) => {
   const helpTexts = {
     'title': 'The course title displayed at the top of the Dashboard page. This helps students identify which course they are working on.',
-    'tool': 'The name of this application. Currently used for identification and can be customized to match your course requirements.',
+    'tool': 'The name of this application. Currently used for identification and can be customised to match your course requirements.',
     'navbar': 'Shows or hides the navigation bar at the top. The navbar contains buttons for Problems, Dashboard, Playground (if enabled), and Login (if auth is enabled).',
     'logo': 'Shows or hides a logo image in the application. When enabled, you must provide a logo image path.',
     'logo-path': 'Path to the logo image file relative to the public folder (e.g., "logo.png" or "images/logo.svg").',
