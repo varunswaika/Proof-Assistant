@@ -8,15 +8,7 @@
     "playground": true,
     "authentication": false,
     "border-radius": "0px",
-    "3d-shadows": false,
-    "colors": {
-        "primary": "#f2a922",
-        "secondary": "#3b2a1a",
-        "background": "#fffbf0",
-        "text": "#3b2a1a",
-        "success": "#3d6f48",
-        "error": "#9b3f36"
-    }
+    "3d-shadows": false
   },
   "playground": {
     "meta": true,
@@ -129,4 +121,4 @@
       }
     }
   }
-}
+}

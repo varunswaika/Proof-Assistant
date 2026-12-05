@@ -218,6 +218,8 @@ const emit = defineEmits(['update:modelValue']);
 const { showAlert, showConfirm } = useAlert();
 
 const localConfig = ref(JSON.parse(JSON.stringify(props.modelValue)));
+// No ui.colors means the shared tokens set them; give the pickers a place.
+localConfig.value.ui.colors ??= {};
 const isSaving = ref(false);
 
 const borderRadiusValue = computed({
@@ -379,6 +381,7 @@ const loadDefaults = async () => {
   try {
     const data = await fetchStatic('/defaults/config.json');
     localConfig.value = data;
+    localConfig.value.ui.colors ??= {};
     applyStyles();
   } catch (err) {
     console.error('Error loading default config:', err);
@@ -403,7 +406,7 @@ watch(localConfig, (newValue) => {
 
 .description {
   margin: 0 0 var(--spacing-md) 0;
-  color: var(--border-muted);
+  color: var(--site-color-muted);
   font-size: var(--font-size-sm);
 }
 
@@ -415,7 +418,7 @@ watch(localConfig, (newValue) => {
 .help-icon {
   cursor: help;
   font-size: var(--font-size-sm);
-  color: var(--border-muted);
+  color: var(--site-color-muted);
   margin-left: var(--spacing-xs);
 }
 

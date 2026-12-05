@@ -272,7 +272,7 @@
       <!-- Actions -->
       <div class="actions">
         <Button variant="muted" @click="restartProof">
-          Restart Proof
+          Start again
         </Button>
         <Button variant="primary" @click="handleSaveAndExit">
           Save & Exit
@@ -645,7 +645,7 @@ const saveCustomProof = async (isCompleted = null) => {
  * @async
  */
 const restartProof = async () => {
-  if (await showConfirm('Are you sure you want to restart the proof? This will delete all steps.', { title: 'Restart Proof', confirmText: 'Restart', cancelText: 'Cancel' })) {
+  if (await showConfirm('Start again? This deletes every step.', { title: 'Start again', confirmText: 'Start again', cancelText: 'Cancel' })) {
     savedSteps.value = [];
     savedCompleted.value = false;
     saveCustomProof(false);
@@ -757,7 +757,7 @@ watch(() => route.query.custom, (newCustomKey, oldCustomKey) => {
 </script>
 
 <style scoped lang="scss">
-@use '@/global.scss' as *;
+@use '@/breakpoints' as *;
 
 .playground-view {
   margin: 0 auto;

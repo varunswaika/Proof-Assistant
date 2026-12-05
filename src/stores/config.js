@@ -176,17 +176,16 @@ export const useConfigStore = defineStore('config', {
       const colors = this.get('ui.colors');
       const use3DShadows = this.get('ui.3d-shadows');
 
-      if (!colors) return;
-
-      Object.entries(colors).forEach(([key, value]) => {
+      // Without ui.colors the shared tokens set the colours (global.scss).
+      Object.entries(colors || {}).forEach(([key, value]) => {
         root.style.setProperty(`--color-${key}`, value);
       });
 
-      const textColor = colors.text;
-      const primaryColor = colors.primary;
-      const secondaryColor = colors.secondary;
-      const successColor = colors.success;
-      const errorColor = colors.error;
+      const textColor = colors?.text;
+      const primaryColor = colors?.primary;
+      const secondaryColor = colors?.secondary;
+      const successColor = colors?.success;
+      const errorColor = colors?.error;
 
       if (primaryColor) {
         root.style.setProperty(`--color-primary-light`, lightenColor(primaryColor, 60));

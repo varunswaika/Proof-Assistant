@@ -18,7 +18,7 @@
       <Button
         v-for="(symbol, index) in symbols"
         :key="symbol.id"
-        variant="primary"
+        variant="muted"
         :title="`${symbol.name} (Shortcut: ${getShortcut(symbol, index)})`"
         @mousedown.prevent
         @click="insertSymbol(symbol.display)"
@@ -263,7 +263,7 @@ onUnmounted(() => {
 </script>
 
 <style scoped lang="scss">
-@use '@/global.scss' as *;
+@use '@/breakpoints' as *;
 
 .symbol-palette {
   display: flex;

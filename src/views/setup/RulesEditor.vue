@@ -380,13 +380,13 @@ watch(selectedTheory, () => {
 
 .description {
   margin: 0;
-  color: var(--border-muted);
+  color: var(--site-color-muted);
   font-size: var(--font-size-sm);
 }
 
 .empty-message {
   text-align: center;
-  color: var(--border-muted);
+  color: var(--site-color-muted);
   padding: var(--padding-lg);
   margin: 0;
 }

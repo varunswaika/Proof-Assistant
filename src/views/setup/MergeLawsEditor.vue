@@ -177,7 +177,7 @@ watch(localMergeLaws, (newValue) => {
 
 .description {
   margin: 0;
-  color: var(--border-muted);
+  color: var(--site-color-muted);
   font-size: var(--font-size-sm);
   line-height: 1.5;
 }
@@ -201,7 +201,7 @@ watch(localMergeLaws, (newValue) => {
 }
 
 .empty-message {
-  color: var(--border-muted);
+  color: var(--site-color-muted);
   text-align: center;
   padding: var(--padding-lg);
   margin: 0;

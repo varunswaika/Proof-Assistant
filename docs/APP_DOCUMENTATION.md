@@ -263,8 +263,6 @@ V6/
 │   ├── theories.json               # Theory definitions (editable via /setup)
 │   ├── problems.json               # Problem sets (editable via /setup)
 │   ├── default-rules.json          # Default rules per theory (editable via /setup)
-│   ├── FiraMath.woff2             # Math font
-│   ├── FiraSans-*.woff2           # UI fonts
 │   └── defaults/                   # Backup/restore configurations
 │       ├── config.json             # Factory default config
 │       ├── theories.json           # Factory default theories

@@ -12,167 +12,110 @@
 
     <!-- Main proof interface -->
     <div v-else-if="problem && theory" class="proof-container flex flex-col gap-lg">
-      <!-- Problem card -->
-      <div class="card problem-card-container">
-        <div class="card-header">{{ problem.name }}</div>
-        <div class="card-inner problem-content flex gap-lg">
-          <!-- Left: Problem details -->
-          <div class="problem-left flex flex-col gap-sm flex-1">
-            <p v-if="problem.description" class="problem-description">{{ problem.description }}</p>
-            <div class="equation-box problem-equation" v-html="renderEquation(problem.LHS, theory.equality?.display || '=', problem.RHS, theory)"></div>
+      <!-- The problem: its name, one sentence, the equation and any givens -->
+      <header class="problem-head flex flex-col gap-sm">
+        <h1 class="problem-title">{{ problem.name.trim() }}</h1>
+        <p v-if="problem.description" class="problem-description">{{ problem.description }}</p>
+        <div class="equation-box problem-equation" v-html="renderEquation(problem.LHS, theory.equality?.display || '=', problem.RHS, theory)"></div>
 
-            <!-- Given conditions -->
-            <div v-if="problem.rules && problem.rules.filter(r => r.level === 0).length > 0" class="given-section">
-              <h4 class="given-header">Given:</h4>
-              <div v-for="(g, index) in problem.rules.filter(r => r.level === 0)" :key="index" class="given-item">
-                <span class="given-text">{{ g.text }}:</span>
-                <span class="given-equation" v-html="renderLatex(g.LHS, theory) + ' ' + (theory.equality?.display || '=') + ' ' + renderLatex(g.RHS, theory)"></span>
-              </div>
-            </div>
+        <div v-if="givens.length > 0" class="given-section">
+          <h2 class="given-header">Given</h2>
+          <div v-for="(g, index) in givens" :key="index" class="given-item">
+            <span class="given-text">{{ g.text }}:</span>
+            <span class="given-equation" v-html="renderLatex(g.LHS, theory) + ' ' + (theory.equality?.display || '=') + ' ' + renderLatex(g.RHS, theory)"></span>
           </div>
+        </div>
 
-          <!-- Right: Symbol Palette Info and Hints -->
-          <div class="problem-right flex flex-col gap-xs">
-            <!-- Symbol Palette Info -->
-            <div class="symbols-section flex flex-col gap-sm">
-              <Drawer :is-open="false" title="Symbols" position="below-trigger" :backdrop="false" width="md">
-                <template #trigger>
-                  <h3 class="info-trigger section-title">
-                    Symbols <span class="click-hint">(click me)</span>
-                  </h3>
-                </template>
-                <div class="form">
-                  <div class="form-row">
-                    <p>Click symbols to insert or use shortcuts.</p>
-                  </div>
-                  <div v-if="shortcutMode === 'semantic'" class="form-row">
-                    <p><strong>Default (Semantic):</strong> Shortcuts based on symbol meaning - better for learning and memory.</p>
-                  </div>
-                  <div v-if="shortcutMode === 'numeric'" class="form-row">
-                    <p><strong>Numeric (1-9):</strong> Sequential numbers for quick access once familiar with symbols.</p>
-                  </div>
-                  <div v-if="theory.symbols && theory.symbols.length > 0" class="form-row">
-                    <div class="shortcuts-mini">
-                      <span v-for="(symbol, index) in theory.symbols.filter(s => s.id !== '(' && s.id !== ')')" :key="symbol.id" class="shortcut-mini">
-                        <kbd>{{ getShortcutDisplay(symbol, index) }}</kbd> → <span v-html="renderLatex(symbol.latex || symbol.display, theory)"></span>
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </Drawer>
-              <!-- Mode Selector -->
-              <div class="shortcut-toggle flex gap-xs">
+        <!-- Help, each in a panel that opens below its link -->
+        <div class="problem-help flex flex-wrap">
+          <Drawer :is-open="false" title="Symbols" position="below-trigger" :backdrop="false" width="md">
+            <template #trigger>
+              <button type="button" class="help-link">Symbols and keys</button>
+            </template>
+            <div class="form">
+              <div class="form-row">
+                <p>Click a symbol to insert it, or type its key.</p>
+              </div>
+              <div class="form-row shortcut-toggle flex gap-xs">
                 <Button
                   :variant="shortcutMode === 'semantic' ? 'primary' : 'muted'"
+                  :aria-pressed="shortcutMode === 'semantic'"
                   @click="shortcutMode = 'semantic'"
                 >
-                  Default
+                  Letter keys
                 </Button>
                 <Button
                   :variant="shortcutMode === 'numeric' ? 'primary' : 'muted'"
+                  :aria-pressed="shortcutMode === 'numeric'"
                   @click="shortcutMode = 'numeric'"
                 >
-                  1-9
+                  Number keys
                 </Button>
               </div>
-            </div>
-
-            <!-- Given Info -->
-            <div v-if="problem.rules && problem.rules.filter(r => r.level === 0).length > 0" class="info-section">
-              <Drawer :is-open="false" title="Given Conditions" position="below-trigger" :backdrop="false" width="md">
-                <template #trigger>
-                  <h3 class="info-trigger section-title">
-                    Given <span class="click-hint">(click me)</span>
-                  </h3>
-                </template>
-                <div class="form">
-                  <div class="form-row">
-                    <p><strong>Given conditions are specific facts about the variables in this problem.</strong></p>
-                  </div>
-                  <div class="form-row">
-                    <p>They appear in the <strong>Given</strong> group in the rule selector.</p>
-                  </div>
-                  <div class="form-row">
-                    <p><strong>Important:</strong> Given conditions use EXACT matching, not pattern variables.</p>
-                  </div>
-                  <div class="form-row">
-                    <p>Example: If given "A ∩ B = ∅", this rule applies ONLY to literal "A ∩ B", NOT to "x ∩ y" or other variables.</p>
-                  </div>
+              <div v-if="theory.symbols && theory.symbols.length > 0" class="form-row">
+                <div class="shortcuts-mini">
+                  <span v-for="(symbol, index) in theory.symbols.filter(s => s.id !== '(' && s.id !== ')')" :key="symbol.id" class="shortcut-mini">
+                    <kbd>{{ getShortcutDisplay(symbol, index) }}</kbd> → <span v-html="renderLatex(symbol.latex || symbol.display, theory)"></span>
+                  </span>
                 </div>
-              </Drawer>
+              </div>
             </div>
+          </Drawer>
 
-            <!-- Hints -->
-            <div v-if="problem.hints" class="hints-section">
-              <Drawer :is-open="false" title="Hints" position="below-trigger" :backdrop="false" width="md">
-                <template #trigger>
-                  <h3 class="info-trigger section-title">
-                    Hints <span class="click-hint">(click me)</span>
-                  </h3>
-                </template>
-                <div class="form">
-                  <div class="form-row">
-                    <p>{{ problem.hints }}</p>
-                  </div>
-                </div>
-              </Drawer>
+          <Drawer v-if="givens.length > 0" :is-open="false" title="Given" position="below-trigger" :backdrop="false" width="md">
+            <template #trigger>
+              <button type="button" class="help-link">About givens</button>
+            </template>
+            <div class="form">
+              <div class="form-row">
+                <p>A given is a fact about the letters in this problem. It sits in the Given group of laws.</p>
+              </div>
+              <div class="form-row">
+                <p>It matches exactly: given <span v-html="renderLatex('A \\cap B = \\emptyset', theory)"></span>, it applies to <span v-html="renderLatex('A \\cap B', theory)"></span> only, not to <span v-html="renderLatex('x \\cap y', theory)"></span>.</p>
+              </div>
             </div>
+          </Drawer>
 
-            <!-- Custom Laws Info -->
-            <div v-if="problem.custom" class="info-section">
-              <Drawer :is-open="false" title="Custom Laws" position="below-trigger" :backdrop="false" width="md">
-                <template #trigger>
-                  <h3 class="info-trigger section-title">
-                    Custom Laws <span class="click-hint">(click me)</span>
-                  </h3>
-                </template>
-                <div class="form">
-                  <div class="form-row">
-                    <p>You can select your proofs from the playground as custom proofs.</p>
-                  </div>
-                  <div class="form-row">
-                    <p>Click <strong>"Manage Custom Laws"</strong> below the proof table.</p>
-                  </div>
-                  <div class="form-row">
-                    <p>Select which custom proofs you want to use.</p>
-                  </div>
-                  <div class="form-row">
-                    <p>They'll appear in the <strong>Custom Laws</strong> group in the rule selector.</p>
-                  </div>
-                  <div class="form-row">
-                    <p>Apply them just like any other rule!</p>
-                  </div>
-                </div>
-              </Drawer>
+          <Drawer v-if="problem.hints" :is-open="false" title="Hint" position="below-trigger" :backdrop="false" width="md">
+            <template #trigger>
+              <button type="button" class="help-link">Hint</button>
+            </template>
+            <div class="form">
+              <div class="form-row">
+                <p>{{ problem.hints }}</p>
+              </div>
             </div>
+          </Drawer>
 
-            <!-- Meta Laws Info -->
-            <div v-if="problem.meta" class="info-section">
-              <Drawer :is-open="false" title="Meta Laws" position="below-trigger" :backdrop="false" width="md">
-                <template #trigger>
-                  <h3 class="info-trigger section-title">
-                    Meta Laws <span class="click-hint">(click me)</span>
-                  </h3>
-                </template>
-                <div class="form">
-                  <div class="form-row">
-                    <p>Special higher-order transformations available in the <strong>Meta Laws</strong> group.</p>
-                  </div>
-                  <div class="form-row">
-                    <p><strong>Dual of Custom Laws:</strong> Automatically generated duals of your custom laws.</p>
-                  </div>
-                  <div class="form-row">
-                    <p>Example: If you have <span v-html="renderLatex('A \\cup B = B \\cup A', theory)"></span>, its dual <span v-html="renderLatex('A \\cap B = B \\cap A', theory)"></span> is also available.</p>
-                  </div>
-                  <div v-if="theory.id === 'set_theory'" class="form-row">
-                    <p><strong>Complement Recognition:</strong> If these are in your custom proofs: <span v-html="renderLatex('A \\cup B = \\mathcal{U}', theory)"></span> and <span v-html="renderLatex('A \\cap B = \\emptyset', theory)"></span>, then <span v-html="renderLatex('B = A^c', theory)"></span> becomes available via uniqueness of complement.</p>
-                  </div>
-                </div>
-              </Drawer>
+          <Drawer v-if="problem.custom" :is-open="false" title="Custom laws" position="below-trigger" :backdrop="false" width="md">
+            <template #trigger>
+              <button type="button" class="help-link">Custom laws</button>
+            </template>
+            <div class="form">
+              <div class="form-row">
+                <p>A proof you finish in the Playground can be used here as a law. Press Manage custom laws under the proof, pick the ones you want, and they appear in the Custom Laws group.</p>
+              </div>
             </div>
-          </div>
+          </Drawer>
+
+          <Drawer v-if="problem.meta" :is-open="false" title="Meta laws" position="below-trigger" :backdrop="false" width="md">
+            <template #trigger>
+              <button type="button" class="help-link">Meta laws</button>
+            </template>
+            <div class="form">
+              <div class="form-row">
+                <p>The Meta Laws group holds laws made from your custom laws.</p>
+              </div>
+              <div class="form-row">
+                <p><strong>Duals:</strong> with <span v-html="renderLatex('A \\cup B = B \\cup A', theory)"></span>, its dual <span v-html="renderLatex('A \\cap B = B \\cap A', theory)"></span> is there too.</p>
+              </div>
+              <div v-if="theory.id === 'set_theory'" class="form-row">
+                <p><strong>Complements:</strong> with <span v-html="renderLatex('A \\cup B = \\mathcal{U}', theory)"></span> and <span v-html="renderLatex('A \\cap B = \\emptyset', theory)"></span> among your custom laws, <span v-html="renderLatex('B = A^c', theory)"></span> is there too.</p>
+              </div>
+            </div>
+          </Drawer>
         </div>
-      </div>
+      </header>
 
       <!-- Proof Interface Component -->
       <ProofInterface
@@ -215,6 +158,7 @@ import Button from '@/components/Button.vue';
 import Drawer from '@/components/Drawer.vue';
 import ProofInterface from '@/components/proof/ProofInterface.vue';
 import { useAlert } from '@/composables/useAlert';
+import { isEmbedded, demoSteps } from '@/demo';
 
 const route = useRoute();
 const problemStore = useProblemStore();
@@ -299,6 +243,8 @@ const theory = computed(() => {
  *
  * @returns {Array} Array of rule objects
  */
+const givens = computed(() => (problem.value?.rules || []).filter(r => r.level === 0));
+
 const availableRules = computed(() => {
   if (!problem.value) return [];
   return problem.value.rules || [];
@@ -391,8 +337,14 @@ const loadProof = async () => {
     }
 
     const savedProof = await proofStore.loadProof(problemId.value);
+    const hasSaved = savedProof?.steps?.length > 0;
 
-    if (savedProof?.steps?.length > 0 &&
+    if (isEmbedded()) {
+      // The demo carries on where the visitor left off, without asking, and
+      // otherwise opens its problem with the first step already checked.
+      savedSteps.value = hasSaved ? savedProof.steps : demoSteps(problem.value);
+      savedCompleted.value = hasSaved ? savedProof.completed || false : false;
+    } else if (hasSaved &&
         await showConfirm('You have saved progress for this problem. Would you like to continue from where you left off?', { title: 'Resume Progress', confirmText: 'Continue', cancelText: 'Start Fresh' })) {
       savedSteps.value = savedProof.steps;
       savedCompleted.value = savedProof.completed || false;
@@ -425,7 +377,7 @@ watch(() => route.params.id, async (newId, oldId) => {
 </script>
 
 <style scoped lang="scss">
-@use '@/global.scss' as *;
+@use '@/breakpoints' as *;
 
 .proof-view {
   margin: 0 auto;
@@ -441,13 +393,35 @@ watch(() => route.params.id, async (newId, oldId) => {
   color: var(--color-error);
 }
 
-.problem-right {
-  min-width: 350px;
+.problem-title {
+  font-size: var(--site-step-heading);
+  line-height: var(--site-leading-tight);
+  text-wrap: balance;
 }
 
 .problem-description {
-  margin: 0;
+  max-width: var(--site-measure);
 }
+
+.problem-help {
+  gap: var(--site-space-2) var(--site-space-4);
+}
+
+.help-link {
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--site-color-link);
+  font: inherit;
+  font-size: var(--font-size-sm);
+  text-decoration: underline;
+  text-decoration-color: var(--site-color-link-line);
+  text-decoration-thickness: var(--site-underline-width);
+  text-underline-offset: var(--site-underline-offset);
+  cursor: pointer;
+}
+
 
 .equation-box {
   text-align: center;
@@ -463,8 +437,7 @@ watch(() => route.params.id, async (newId, oldId) => {
 }
 
 .given-header {
-  font-size: var(--font-size-base);
-  font-weight: 600;
+  font-size: var(--font-size-sm);
   margin: 0;
 }
 
@@ -495,37 +468,16 @@ watch(() => route.params.id, async (newId, oldId) => {
 
 @include md {
   .proof-view {
-    padding: var(--spacing-sm);
+    padding: var(--padding-md);
   }
 
   .proof-container {
     gap: var(--spacing-sm);
   }
 
-  .problem-content {
-    flex-direction: column;
-    gap: var(--spacing-sm);
-  }
-
-  .problem-left {
-    gap: var(--spacing-xs);
-  }
-
-  .problem-right {
-    min-width: 0;
-  }
-
-  .problem-description {
-    font-size: var(--font-size-base);
-  }
-
   .equation-box {
     font-size: var(--font-size-sm);
     padding: var(--padding-xs);
-  }
-
-  .click-hint {
-    font-size: var(--font-size-xxs);
   }
 }
 </style>

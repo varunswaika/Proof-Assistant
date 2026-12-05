@@ -6,16 +6,14 @@
           <Button
             ref="problemsButton"
             :variant="showProblemsDrawer ? 'primary' : 'muted'"
-            :icon="['far', 'rectangle-list']"
             @click="showProblemsDrawer = !showProblemsDrawer"
           >
             Problems
           </Button>
 
-          <router-link to="/" custom v-slot="{ navigate }">
+          <router-link v-if="!embedded" to="/" custom v-slot="{ navigate }">
             <Button
               :variant="isActiveRoute('/') ? 'primary' : 'muted'"
-              :icon="['far', 'square']"
               @click="navigate"
             >
               Dashboard
@@ -25,7 +23,6 @@
           <router-link v-if="showPlayground" to="/playground" custom v-slot="{ navigate }">
             <Button
               :variant="isActiveRoute('/playground') ? 'primary' : 'muted'"
-              :icon="['far', 'file-code']"
               @click="navigate"
             >
               Playground
@@ -38,7 +35,6 @@
         <Button
           ref="loginButton"
           :variant="showLoginDrawer ? 'primary' : 'muted'"
-          :icon="['far', 'id-card']"
           @click="showLoginDrawer = !showLoginDrawer"
         >
           {{ authStore.isLoggedIn ? authStore.currentUser?.zid : 'Login' }}
@@ -221,6 +217,7 @@ import Button from '@/components/Button.vue';
 import Drawer from '@/components/Drawer.vue';
 import Input from '@/components/Input.vue';
 import Accordion from '@/components/Accordion.vue';
+import { isEmbedded } from '@/demo';
 
 const route = useRoute();
 const router = useRouter();
@@ -228,6 +225,13 @@ const configStore = useConfigStore();
 const authStore = useAuthStore();
 const problemStore = useProblemStore();
 const { showAlert, showPrompt } = useAlert();
+
+/**
+ * Embedded in another page (the demo): no dashboard and no logging in,
+ * which needs the back end.
+ * @type {Boolean}
+ */
+const embedded = isEmbedded();
 
 /**
  * Computed property for navbar visibility
@@ -245,7 +249,7 @@ const showPlayground = computed(() => configStore.get('ui.playground') !== false
  * Computed property for authentication UI visibility
  * @returns {Boolean} True if auth controls should be shown
  */
-const showAuth = computed(() => configStore.get('ui.authentication') !== false);
+const showAuth = computed(() => !embedded && configStore.get('ui.authentication') !== false);
 
 /**
  * Reference to the problems button element for drawer positioning
@@ -543,7 +547,7 @@ function isWeekOpen(week) {
 </script>
 
 <style scoped lang="scss">
-@use '@/global.scss' as *;
+@use '@/breakpoints' as *;
 
 .navbar {
   width: 100%;

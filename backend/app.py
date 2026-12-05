@@ -356,10 +356,10 @@ def create_app():
             # More permissive CSP for development
             csp = (
                 "default-src 'self'; "
-                "script-src 'self' 'unsafe-inline' 'unsafe-eval'; "
-                "style-src 'self' 'unsafe-inline'; "
+                "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://varunswaika.github.io; "
+                "style-src 'self' 'unsafe-inline' https://varunswaika.github.io; "
                 "img-src 'self' data: https:; "
-                "font-src 'self' data:; "
+                "font-src 'self' data: https://varunswaika.github.io; "
                 "connect-src 'self'; "
                 "frame-ancestors 'none';"
             )
@@ -367,10 +367,10 @@ def create_app():
             # Stricter CSP for production
             csp = (
                 "default-src 'self'; "
-                "script-src 'self'; "
-                "style-src 'self' 'unsafe-inline'; "  # KaTeX requires inline styles
+                "script-src 'self' https://varunswaika.github.io; "
+                "style-src 'self' 'unsafe-inline' https://varunswaika.github.io; "  # KaTeX: inline styles; the varun-ui shell
                 "img-src 'self' data:; "
-                "font-src 'self' data:; "  # For custom fonts
+                "font-src 'self' data: https://varunswaika.github.io; "  # KaTeX's and the shell's fonts
                 "connect-src 'self'; "
                 "frame-ancestors 'none';"
             )

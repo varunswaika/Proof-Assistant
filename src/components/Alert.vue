@@ -191,7 +191,7 @@ watch(() => props.alertState.isOpen, async (isOpen) => {
 </script>
 
 <style scoped lang="scss">
-@use '@/global.scss' as *;
+@use '@/breakpoints' as *;
 
 .alert-wrapper {
   position: fixed;

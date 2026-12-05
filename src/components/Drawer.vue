@@ -330,7 +330,7 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped lang="scss">
-@use '@/global.scss' as *;
+@use '@/breakpoints' as *;
 
 .drawer-wrapper {
   position: fixed;

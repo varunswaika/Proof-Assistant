@@ -70,26 +70,23 @@ defineEmits(['update:modelValue']);
 </script>
 
 <style scoped lang="scss">
-@use '@/global.scss' as *;
+@use '@/breakpoints' as *;
 
 .input {
   width: 100%;
   background: var(--color-background);
-  border: var(--border-width) solid var(--border-muted);
-  border-radius: var(--border-radius);
+  /* The ink line as an inset shadow, as the site's frame dress draws it. */
+  border: 0;
+  border-radius: 0;
+  box-shadow: inset 0 0 0 var(--px-u) var(--site-color-fg);
   padding: var(--padding-sm) var(--padding-md);
   font-size: var(--font-size-base);
-  transition: border-color 0.2s;
-
-  &:focus {
-    outline: none;
-    border-color: var(--border-primary);
-  }
+  color: var(--site-color-fg);
 
   &.disabled {
-    opacity: 0.5;
+    color: var(--site-color-muted);
     cursor: not-allowed;
-    border-color: var(--border-muted);
+    box-shadow: inset 0 0 0 var(--px-u) var(--site-color-muted);
   }
 
   @include md {

@@ -208,7 +208,7 @@ const handleClose = () => {
 </script>
 
 <style scoped lang="scss">
-@use '@/global.scss' as *;
+@use '@/breakpoints' as *;
 
 .custom-law-selector :deep(.form) {
   gap: var(--spacing-sm);
@@ -221,7 +221,7 @@ const handleClose = () => {
 .state-message {
   text-align: center;
   padding: var(--spacing-md);
-  color: var(--border-muted);
+  color: var(--site-color-muted);
   font-size: var(--font-size-sm);
 }
 
@@ -268,7 +268,7 @@ const handleClose = () => {
 
 .law-checkbox {
   font-size: var(--font-size-base);
-  color: var(--border-muted);
+  color: var(--site-color-muted);
   flex-shrink: 0;
 }
 
@@ -283,7 +283,7 @@ const handleClose = () => {
 
 .law-formula {
   text-align: center;
-  color: var(--border-muted);
+  color: var(--site-color-muted);
   font-size: var(--font-size-sm);
 }
 

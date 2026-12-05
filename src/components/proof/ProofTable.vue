@@ -21,9 +21,9 @@
           <div class="step-right">
             <span class="rule-text">{{ step.rule.text }}</span>
             <div class="step-actions">
-              <Button variant="flat" icon-only icon="copy" @click="$emit('copy-expression', step.expression)" />
-              <Button variant="flat" icon-only icon="pen-to-square" @click="$emit('edit-step', index)" />
-              <Button variant="flat" icon-only icon="trash-can" @click="$emit('delete-step', index)" />
+              <Button variant="flat" icon-only icon="copy" label="Copy this line to the input" @click="$emit('copy-expression', step.expression)" />
+              <Button variant="flat" icon-only icon="pen-to-square" label="Change this step" @click="$emit('edit-step', index)" />
+              <Button variant="flat" icon-only icon="trash-can" label="Delete this step and the ones after it" @click="$emit('delete-step', index)" />
             </div>
           </div>
         </div>
@@ -37,7 +37,7 @@
             <Input
               ref="expressionInput"
               v-model="localExpression"
-              placeholder="Enter expression..."
+              placeholder="The next line"
             />
             <div class="controls-row">
               <Select
@@ -45,7 +45,7 @@
                 :groups="ruleGroups"
                 label-key="text"
                 value-key="name"
-                placeholder="Select rule..."
+                placeholder="The law that gives it"
               >
                 <template #selected="{ option }">
                   <div class="rule-option">
@@ -73,7 +73,7 @@
                 </template>
               </Select>
               <Button variant="primary" @click="$emit('validate')">
-                {{ isEditing ? 'Update Step' : 'Validate Step' }}
+                {{ isEditing ? 'Check the new step' : 'Check step' }}
               </Button>
               <Button v-if="isEditing" variant="muted" @click="$emit('cancel-edit')">
                 Cancel
@@ -106,9 +106,9 @@
             <div class="step-bottom">
               <span class="rule-text">{{ step.rule.text }}</span>
               <div class="step-actions">
-                <Button variant="flat" icon-only icon="copy" @click="$emit('copy-expression', step.expression)" />
-                <Button variant="flat" icon-only icon="pen-to-square" @click="$emit('edit-step', index)" />
-                <Button variant="flat" icon-only icon="trash-can" @click="$emit('delete-step', index)" />
+                <Button variant="flat" icon-only icon="copy" label="Copy this line to the input" @click="$emit('copy-expression', step.expression)" />
+                <Button variant="flat" icon-only icon="pen-to-square" label="Change this step" @click="$emit('edit-step', index)" />
+                <Button variant="flat" icon-only icon="trash-can" label="Delete this step and the ones after it" @click="$emit('delete-step', index)" />
               </div>
             </div>
           </div>
@@ -119,7 +119,7 @@
       <div v-if="!completed" class="input-section-mobile">
         <Input
           v-model="localExpression"
-          placeholder="Enter expression..."
+          placeholder="The next line"
         />
         <div class="input-controls-mobile">
           <Select
@@ -127,7 +127,7 @@
             :groups="ruleGroups"
             label-key="text"
             value-key="name"
-            placeholder="Select rule..."
+            placeholder="The law that gives it"
           >
             <template #selected="{ option }">
               <div class="rule-option">
@@ -155,7 +155,7 @@
             </template>
           </Select>
           <Button variant="primary" @click="$emit('validate')">
-            {{ isEditing ? 'Update Step' : 'Validate Step' }}
+            {{ isEditing ? 'Check the new step' : 'Check step' }}
           </Button>
           <Button v-if="isEditing" variant="muted" @click="$emit('cancel-edit')">
             Cancel
@@ -267,7 +267,7 @@ function renderEquivSymbol() {
 </script>
 
 <style scoped lang="scss">
-@use '@/global.scss' as *;
+@use '@/breakpoints' as *;
 
 /* Show/hide desktop vs mobile */
 .desktop-only {
@@ -392,8 +392,8 @@ function renderEquivSymbol() {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: var(--spacing-sm);
-  padding-left: calc(var(--spacing-sm) + 1.5rem);
 }
 
 /* Mobile input section (separate) */
@@ -445,13 +445,13 @@ function renderEquivSymbol() {
 
 .rule-equation {
   font-size: var(--font-size-sm); /* Smaller - supplementary info */
-  color: var(--border-muted);
+  color: var(--site-color-muted);
   flex: 1;
 }
 
 .merged-equations {
   font-size: var(--font-size-sm);
-  color: var(--border-muted);
+  color: var(--site-color-muted);
   flex: 1;
   display: flex;
   flex-wrap: wrap;
@@ -474,7 +474,7 @@ function renderEquivSymbol() {
   border-radius: var(--border-radius);
   border: var(--border-width) solid;
   font-weight: 400; /* Normal weight for informational text */
-  background: white;
+  background: var(--color-background);
   margin-top: var(--spacing-sm);
 }
 
@@ -558,6 +558,7 @@ function renderEquivSymbol() {
 
   .rule-text {
     font-size: var(--font-size-xs);
+    white-space: normal;
   }
 
   /* Smaller rule options in dropdown - scale down one step */

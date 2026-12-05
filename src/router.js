@@ -1,10 +1,13 @@
 import { createRouter, createWebHashHistory } from 'vue-router';
+import { isEmbedded, DEMO_PROBLEM } from './demo';
 
 const routes = [
   {
     path: '/',
     name: 'Dashboard',
     component: () => import('./views/Dashboard.vue'),
+    // Embedded, the demo opens on a problem rather than the dashboard.
+    beforeEnter: () => (isEmbedded() ? `/problem/${DEMO_PROBLEM}` : true),
   },
   {
     path: '/problem/:id',

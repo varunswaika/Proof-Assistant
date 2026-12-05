@@ -454,7 +454,7 @@ watch(() => authStore.isLoggedIn, () => {
 </script>
 
 <style scoped lang="scss">
-@use '@/global.scss' as *;
+@use '@/breakpoints' as *;
 
 .dashboard {
   margin: 0 auto;
@@ -478,7 +478,7 @@ watch(() => authStore.isLoggedIn, () => {
   border: var(--border-width) solid var(--border-muted);
   border-radius: var(--border-radius);
   font-size: 2rem;
-  color: var(--border-muted);
+  color: var(--site-color-muted);
 }
 
 .titles h2 {
@@ -490,7 +490,7 @@ watch(() => authStore.isLoggedIn, () => {
 .titles h3 {
   font-size: var(--font-size-base);
   font-weight: 400;
-  color: var(--border-muted);
+  color: var(--site-color-muted);
   margin: 0;
 }
 
@@ -503,7 +503,7 @@ watch(() => authStore.isLoggedIn, () => {
 }
 
 .stat-item {
-  background: white;
+  background: var(--color-background);
   border: var(--border-width) solid var(--border-muted);
   border-radius: var(--border-radius);
   padding: var(--padding-xs) var(--padding-sm);
@@ -516,7 +516,7 @@ watch(() => authStore.isLoggedIn, () => {
 
 .stat-label {
   font-size: var(--font-size-xs);
-  color: var(--border-muted);
+  color: var(--site-color-muted);
 }
 
 /* Controls */
@@ -531,7 +531,7 @@ watch(() => authStore.isLoggedIn, () => {
   left: var(--padding-md);
   top: 50%;
   transform: translateY(-50%);
-  color: var(--border-muted);
+  color: var(--site-color-muted);
   pointer-events: none;
   z-index: 1;
 }
@@ -544,7 +544,7 @@ watch(() => authStore.isLoggedIn, () => {
 .problem-item {
   width: 100%;
   padding: var(--padding-md);
-  background: white;
+  background: var(--color-background);
   border: none;
   border-bottom: var(--border-width) solid var(--border-muted);
   cursor: pointer;
@@ -633,7 +633,7 @@ watch(() => authStore.isLoggedIn, () => {
   padding: var(--padding-xs);
   border-radius: var(--border-radius);
   white-space: nowrap;
-  background: white;
+  background: var(--color-background);
   border: var(--border-width) solid var(--border-muted);
   width: 100%;
 }

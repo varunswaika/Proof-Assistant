@@ -1,7 +1,7 @@
 <template>
   <div class="select-wrapper">
-    <button type="button" class="select-trigger shadow-outer shadow-outer-muted" :class="{ open: isOpen }" @click="toggleDropdown">
-      <span class="select-inner shadow-inner shadow-inner-muted">
+    <button type="button" class="select-trigger" :class="{ open: isOpen }" :aria-expanded="isOpen" @click="toggleDropdown">
+      <span class="select-inner">
         <span class="select-label" :class="{ placeholder: !selectedOption }">
           <slot v-if="selectedOption" name="selected" :option="selectedOption">
             {{ selectedOption[labelKey] }}
@@ -221,7 +221,7 @@ function isSelected(option) {
 </script>
 
 <style scoped lang="scss">
-@use '@/global.scss' as *;
+@use '@/breakpoints' as *;
 
 .select-wrapper {
   position: relative;
@@ -231,14 +231,14 @@ function isSelected(option) {
 .select-trigger {
   display: inline-block;
   width: 100%;
+  /* The ink line as an inset shadow, as the site's frame dress draws it. */
+  border: 0;
+  border-radius: 0;
+  box-shadow: inset 0 0 0 var(--px-u) var(--site-color-fg);
+  background: var(--color-background);
+  color: var(--site-color-fg);
   font: inherit;
   cursor: pointer;
-  transition: border-color 0.15s;
-}
-
-.select-trigger.open {
-  background: var(--bg-primary);
-  border-color: var(--border-primary);
 }
 
 .select-inner {
@@ -246,21 +246,8 @@ function isSelected(option) {
   align-items: center;
   justify-content: space-between;
   gap: var(--spacing-sm);
-  padding: var(--padding-xs) var(--padding-md);
+  padding: var(--padding-sm) var(--padding-md);
   user-select: none;
-  transition: transform 0.1s, border-color 0.15s;
-}
-
-.select-trigger.open .select-inner {
-  border-color: var(--border-primary);
-}
-
-.select-trigger:hover .select-inner {
-  transform: translateY(-1px);
-}
-
-.select-trigger:active .select-inner {
-  transform: translateY(0.5px);
 }
 
 .select-label {
@@ -275,7 +262,6 @@ function isSelected(option) {
   width: 1rem;
   height: 1rem;
   flex-shrink: 0;
-  transition: transform 0.2s;
 }
 
 .select-chevron.open {
@@ -314,7 +300,7 @@ function isSelected(option) {
   text-align: left;
   padding: var(--padding-xs) var(--padding-md);
   font-size: var(--font-size-sm);
-  background: white;
+  background: var(--color-background);
   border: none;
   border-bottom: var(--border-width) solid var(--border-muted);
   cursor: pointer;

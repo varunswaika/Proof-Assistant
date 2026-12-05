@@ -562,7 +562,7 @@ watch(localProblems, (newValue) => {
 .rules-header h4 {
   margin: 0;
   font-weight: 600;
-  color: var(--border-muted);
+  color: var(--site-color-muted);
 }
 
 .equation-inputs {
@@ -578,7 +578,7 @@ watch(localProblems, (newValue) => {
 
 .empty-message {
   text-align: center;
-  color: var(--border-muted);
+  color: var(--site-color-muted);
   padding: var(--padding-md);
   margin: 0;
 }
@@ -586,7 +586,7 @@ watch(localProblems, (newValue) => {
 .help-icon {
   cursor: help;
   font-size: var(--font-size-sm);
-  color: var(--border-muted);
+  color: var(--site-color-muted);
   margin-left: var(--spacing-xs);
 }
 

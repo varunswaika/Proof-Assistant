@@ -35,7 +35,7 @@
     <!-- Additional Controls -->
     <div class="controls-section flex gap-md flex-wrap">
       <Button variant="muted" @click="handleRestart">
-        Restart Proof
+        Start again
       </Button>
 
       <Button
@@ -271,12 +271,12 @@ const availableRules = computed(() => {
 // Methods
 const validateStep = async () => {
   if (!currentExpression.value.trim()) {
-    setStatusMessage('error', 'Please enter an expression');
+    setStatusMessage('error', 'Write the next line first.');
     return;
   }
 
   if (!selectedRule.value) {
-    setStatusMessage('error', 'Please select a rule');
+    setStatusMessage('error', 'Pick the law that gives this line.');
     return;
   }
 
@@ -372,7 +372,7 @@ const validateStep = async () => {
       selectedLawIds: selectedCustomLawIds.value
     });
 
-    setStatusMessage('success', 'Step validated successfully');
+    setStatusMessage('success', 'Step checked: the law gives this line.');
 
   } catch (err) {
     console.error('[ProofInterface] Validation error:', err);
@@ -389,7 +389,7 @@ const checkCompletion = () => {
 
   if (finalAST && targetAST && matcher.equals(finalAST, targetAST)) {
     completed.value = true;
-    setStatusMessage('success', 'Proof completed!');
+    setStatusMessage('success', 'Proof finished: the last line is the right-hand side.');
     emit('complete', {
       steps: steps.value,
       completed: true,
@@ -428,7 +428,7 @@ const copyExpression = (expression) => {
 // Symbol insertion is now handled directly by SymbolPalette component
 
 const handleRestart = async () => {
-  if (await showConfirm('Are you sure you want to restart the proof? This will delete all steps.', { title: 'Restart Proof', confirmText: 'Restart', cancelText: 'Cancel' })) {
+  if (await showConfirm('Start again? This deletes every step.', { title: 'Start again', confirmText: 'Start again', cancelText: 'Cancel' })) {
     restartProof();
   }
 };
@@ -535,7 +535,7 @@ defineExpose({
 </script>
 
 <style scoped lang="scss">
-@use '@/global.scss' as *;
+@use '@/breakpoints' as *;
 
 .symbols-section {
   margin-bottom: var(--spacing-md);

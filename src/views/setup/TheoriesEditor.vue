@@ -237,7 +237,7 @@ watch(localTheories, (newValue) => {
 
 .description {
   margin: 0;
-  color: var(--border-muted);
+  color: var(--site-color-muted);
   font-size: var(--font-size-sm);
 }
 
@@ -257,7 +257,7 @@ watch(localTheories, (newValue) => {
 
 .empty-message {
   text-align: center;
-  color: var(--border-muted);
+  color: var(--site-color-muted);
   padding: var(--padding-lg);
   margin: 0;
 }
@@ -273,7 +273,7 @@ code {
 .help-icon {
   cursor: help;
   font-size: var(--font-size-sm);
-  color: var(--border-muted);
+  color: var(--site-color-muted);
   margin-left: var(--spacing-xs);
 }
 

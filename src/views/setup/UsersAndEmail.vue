@@ -725,7 +725,7 @@ This is an automated email. Please do not reply.`
 
 .description {
   margin: 0;
-  color: var(--border-muted);
+  color: var(--site-color-muted);
   font-size: var(--font-size-sm);
 }
 
@@ -797,7 +797,7 @@ code.password {
 .error-state,
 .empty-state {
   text-align: center;
-  color: var(--border-muted);
+  color: var(--site-color-muted);
   padding: var(--padding-lg);
   margin: 0;
 }
@@ -807,7 +807,7 @@ code.password {
 }
 
 .no-password {
-  color: var(--border-muted);
+  color: var(--site-color-muted);
 }
 
 .result-box {
@@ -849,7 +849,7 @@ code.password {
 }
 
 .password-hidden {
-  color: var(--border-muted);
+  color: var(--site-color-muted);
   font-size: var(--font-size-sm);
   font-style: italic;
 }

@@ -1,17 +1,23 @@
 <template>
   <button
-    :class="['button', 'shadow-outer', `shadow-outer-${variant}`, `variant-${variant}`, { disabled, 'has-icon': icon, 'icon-only': iconOnly }]"
+    :class="['button', 'px-key', 'pk-btn', `variant-${variant}`, {
+      'pk-btn-secondary': variant !== 'primary',
+      'pk-btn-icon': iconOnly,
+      'has-icon': icon,
+    }]"
     :disabled="disabled"
+    :aria-label="iconOnly ? (label || iconLabels[iconName] || iconName) : undefined"
+    :title="iconOnly ? (label || iconLabels[iconName] || iconName) : undefined"
     @click="handleClick"
   >
-    <span :class="['inner', 'shadow-inner', `shadow-inner-${variant}`]">
-      <font-awesome-icon v-if="icon" :icon="Array.isArray(icon) ? icon : ['far', icon]" class="icon" />
-      <span v-if="!iconOnly" class="text"><slot /></span>
-    </span>
+    <font-awesome-icon v-if="icon" :icon="Array.isArray(icon) ? icon : ['far', icon]" class="icon" aria-hidden="true" />
+    <span v-if="!iconOnly" class="text"><slot /></span>
   </button>
 </template>
 
 <script setup>
+import { computed } from 'vue';
+
 /**
  * @fileoverview Reusable button component with variants and icon support
  *
@@ -57,6 +63,7 @@
  * @property {Boolean} disabled - Whether the button is disabled
  * @property {String|Array} icon - FontAwesome icon name or array [prefix, name]
  * @property {Boolean} iconOnly - Whether to display only the icon without text
+ * @property {String} label - The action's name, read out for an icon-only button
  */
 const props = defineProps({
   variant: {
@@ -69,7 +76,18 @@ const props = defineProps({
     type: Boolean,
     default: false,
   },
+  label: String,
 });
+
+/** The icon's name, without its prefix. */
+const iconName = computed(() => (Array.isArray(props.icon) ? props.icon[1] : props.icon) || '');
+
+/** Names for icon-only buttons that are given no label. */
+const iconLabels = {
+  copy: 'Copy',
+  'pen-to-square': 'Edit',
+  'trash-can': 'Delete',
+};
 
 /**
  * Component emits
@@ -90,70 +108,23 @@ const handleClick = (event) => {
 </script>
 
 <style scoped lang="scss">
-@use '@/global.scss' as *;
-
-.button {
-  display: inline-block;
-  font: inherit;
-  cursor: pointer;
-
-  @include md {
-    font-size: var(--font-size-base);
-  }
-
-  &.has-icon .text {
-    @include md {
-      display: none;
-    }
-  }
-
-  &.has-icon .inner {
-    @include md {
-      padding: var(--padding-xs);
-      aspect-ratio: 1;
-    }
-  }
+/* The key comes from the shared look: .px-key (the varun-ui shell, on the
+   app's own page) and .pk-btn (the site's kit, inside its frame). Here only
+   the secondary face for the shell's key, and the small icon keys. */
+.button.pk-btn-secondary {
+  --k: var(--site-color-bg);
 }
 
-.inner {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--spacing-sm);
-  padding: var(--padding-xs) var(--padding-md);
-  user-select: none;
-  transition: transform 0.1s;
+.button.pk-btn-secondary:hover:not(:disabled) {
+  --k: var(--px-butter);
 }
 
-.button:not(.disabled):not(.variant-flat) .inner:hover {
-  transform: translateY(-1px);
+.button .icon {
+  width: 1em;
+  height: 1em;
 }
 
-.button:not(.disabled):not(.variant-flat) .inner:active {
-  transform: translateY(0.5px);
-}
-
-.button.icon-only .inner {
-  padding: var(--padding-xs);
-  aspect-ratio: 1;
-}
-
-.variant-flat {
-  border: var(--border-width) solid var(--border-muted) !important;
-  padding: 0 !important;
-  transition: border-color 0.1s;
-
-  .inner {
-    border: none !important;
-    margin: 0 !important;
-  }
-
-  &:not(.disabled):hover {
-    border-color: var(--border-primary) !important;
-  }
-}
-
-.disabled {
-  cursor: not-allowed;
+.button.variant-flat {
+  padding: var(--site-space-1);
 }
 </style>
