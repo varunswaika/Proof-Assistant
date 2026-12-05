@@ -150,7 +150,7 @@
               @update:modelValue="handleSwitchTheory"
             />
           </div>
-          <Button variant="muted" @click="handleBackToBuilder">
+          <Button variant="muted" @click="handleNewEquation()">
             New equation
           </Button>
         </div>
@@ -545,19 +545,28 @@ const handleBackToBuilder = async () => {
 };
 
 /**
- * Picking another theory beside the proof leaves the proof (saved) and opens
- * the builder on that theory, with empty fields.
+ * Leaves the proof (saved) and opens the builder with empty fields, on the
+ * given theory or the proof's own.
  *
  * @async
- * @param {string} theoryId - The theory picked
+ * @param {string} [theoryId] - The theory to open the builder on
  */
-const handleSwitchTheory = async (theoryId) => {
-  if (!customProblem.value || theoryId === customProblem.value.theory) return;
+const handleNewEquation = async (theoryId = customProblem.value?.theory) => {
   await handleBackToBuilder();
-  selectedTheoryId.value = theoryId;
+  selectedTheoryId.value = theoryId || '';
   proofName.value = '';
   lhs.value = '';
   rhs.value = '';
+};
+
+/**
+ * Picking another theory beside the proof opens the builder on it.
+ *
+ * @param {string} theoryId - The theory picked
+ */
+const handleSwitchTheory = (theoryId) => {
+  if (!customProblem.value || theoryId === customProblem.value.theory) return;
+  handleNewEquation(theoryId);
 };
 
 /**
