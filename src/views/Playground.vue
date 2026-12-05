@@ -134,129 +134,97 @@
       </div>
     </div>
 
-    <!-- Proof Section -->
-    <div v-else class="proof-section">
-      <!-- Problem card -->
-      <div class="card problem-card-container">
-        <div class="card-header">
-          <Button variant="flat" @click="handleBackToBuilder">
-            ← Back to Builder
-          </Button>
-          <span>{{ customProblem.name }}</span>
-        </div>
-        <div class="card-inner problem-content">
-          <!-- Left: Problem details -->
-          <div class="problem-left">
-            <div class="problem-equation" v-html="renderEquation(customProblem.LHS, equalitySymbol, customProblem.RHS, selectedTheory)"></div>
-          </div>
+    <!-- Proof Section: the equation, the theory picker beside it, the proof -->
+    <div v-else class="proof-section flex flex-col gap-lg">
+      <header class="problem-head flex flex-col gap-sm">
+        <h1 class="problem-title">{{ customProblem.name }}</h1>
+        <p class="problem-description">Write the next line, pick the law that gives it and check the step, or pick a theory to prove your own.</p>
+        <div class="equation-box problem-equation" v-html="renderEquation(customProblem.LHS, proofEquality, customProblem.RHS, proofTheory)"></div>
 
-          <!-- Right: Symbol Palette Info -->
-          <div class="problem-right">
-            <!-- Symbol Palette Info -->
-            <div class="symbols-section">
-              <Drawer :is-open="false" title="Symbols" position="below-trigger" :backdrop="false" width="md">
-                <template #trigger>
-                  <h3 class="info-trigger section-title">
-                    Symbols <span class="click-hint">(click me)</span>
-                  </h3>
-                </template>
-                <div class="form">
-                  <div class="form-row">
-                    <p>Click symbols to insert or use shortcuts.</p>
-                  </div>
-                  <div v-if="shortcutMode === 'semantic'" class="form-row">
-                    <p><strong>Default (Semantic):</strong> Shortcuts based on symbol meaning - better for learning and memory.</p>
-                  </div>
-                  <div v-if="shortcutMode === 'numeric'" class="form-row">
-                    <p><strong>Numeric (1-9):</strong> Sequential numbers for quick access once familiar with symbols.</p>
-                  </div>
-                  <div v-if="selectedTheory.symbols && selectedTheory.symbols.length > 0" class="form-row">
-                    <div class="shortcuts-mini">
-                      <span v-for="(symbol, index) in selectedTheory.symbols.filter(s => s.id !== '(' && s.id !== ')')" :key="symbol.id" class="shortcut-mini">
-                        <kbd>{{ getShortcutDisplay(symbol, index) }}</kbd> → <span v-html="renderLatex(symbol.latex || symbol.display, selectedTheory)"></span>
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </Drawer>
-              <!-- Mode Selector -->
-              <div class="shortcut-toggle">
+        <div class="own-choice flex flex-wrap gap-sm">
+          <div class="form-group theory-pick">
+            <label>Theory</label>
+            <Select
+              :model-value="customProblem.theory"
+              :options="theoryOptions"
+              @update:modelValue="handleSwitchTheory"
+            />
+          </div>
+          <Button variant="muted" @click="handleBackToBuilder">
+            New equation
+          </Button>
+        </div>
+
+        <!-- Help, each in a panel that opens below its link -->
+        <div class="problem-help flex flex-wrap">
+          <Drawer :is-open="false" title="Symbols" position="below-trigger" :backdrop="false" width="md">
+            <template #trigger>
+              <button type="button" class="help-link">Symbols and keys</button>
+            </template>
+            <div class="form">
+              <div class="form-row">
+                <p>Click a symbol to insert it, or type its key.</p>
+              </div>
+              <div class="form-row shortcut-toggle flex gap-xs">
                 <Button
                   :variant="shortcutMode === 'semantic' ? 'primary' : 'muted'"
+                  :aria-pressed="shortcutMode === 'semantic'"
                   @click="shortcutMode = 'semantic'"
                 >
-                  Default
+                  Letter keys
                 </Button>
                 <Button
                   :variant="shortcutMode === 'numeric' ? 'primary' : 'muted'"
+                  :aria-pressed="shortcutMode === 'numeric'"
                   @click="shortcutMode = 'numeric'"
                 >
-                  1-9
+                  Number keys
                 </Button>
               </div>
-            </div>
-
-            <!-- Custom Laws Info -->
-            <div v-if="playgroundConfig.custom" class="info-section">
-              <Drawer :is-open="false" title="Custom Laws" position="below-trigger" :backdrop="false" width="md">
-                <template #trigger>
-                  <h3 class="info-trigger section-title">
-                    Custom Laws <span class="click-hint">(click me)</span>
-                  </h3>
-                </template>
-                <div class="form">
-                  <div class="form-row">
-                    <p>You can select your completed proofs from the playground as custom laws.</p>
-                  </div>
-                  <div class="form-row">
-                    <p>Click <strong>"Manage Custom Laws"</strong> below the proof table.</p>
-                  </div>
-                  <div class="form-row">
-                    <p>Select which custom proofs you want to use.</p>
-                  </div>
-                  <div class="form-row">
-                    <p>They'll appear in the <strong>Custom Laws</strong> group in the rule selector.</p>
-                  </div>
-                  <div class="form-row">
-                    <p>Apply them just like any other rule!</p>
-                  </div>
+              <div v-if="proofTheory.symbols && proofTheory.symbols.length > 0" class="form-row">
+                <div class="shortcuts-mini">
+                  <span v-for="(symbol, index) in proofTheory.symbols.filter(s => s.id !== '(' && s.id !== ')')" :key="symbol.id" class="shortcut-mini">
+                    <kbd>{{ getShortcutDisplay(symbol, index) }}</kbd> → <span v-html="renderLatex(symbol.latex || symbol.display, proofTheory)"></span>
+                  </span>
                 </div>
-              </Drawer>
+              </div>
             </div>
+          </Drawer>
 
-            <!-- Meta Laws Info -->
-            <div v-if="playgroundConfig.meta" class="info-section">
-              <Drawer :is-open="false" title="Meta Laws" position="below-trigger" :backdrop="false" width="md">
-                <template #trigger>
-                  <h3 class="info-trigger section-title">
-                    Meta Laws <span class="click-hint">(click me)</span>
-                  </h3>
-                </template>
-                <div class="form">
-                  <div class="form-row">
-                    <p>Special higher-order transformations available in the <strong>Meta Laws</strong> group.</p>
-                  </div>
-                  <div class="form-row">
-                    <p><strong>Dual of Custom Laws:</strong> Automatically generated duals of your custom laws.</p>
-                  </div>
-                  <div class="form-row">
-                    <p>Example: If you have <span v-html="renderLatex('A \\cup B = B \\cup A', selectedTheory)"></span>, its dual <span v-html="renderLatex('A \\cap B = B \\cap A', selectedTheory)"></span> is also available.</p>
-                  </div>
-                  <div v-if="selectedTheory.id === 'set_theory'" class="form-row">
-                    <p><strong>Complement Recognition:</strong> If these are in your custom proofs: <span v-html="renderLatex('A \\cup B = \\mathcal{U}', selectedTheory)"></span> and <span v-html="renderLatex('A \\cap B = \\emptyset', selectedTheory)"></span>, then <span v-html="renderLatex('B = A^c', selectedTheory)"></span> becomes available via uniqueness of complement.</p>
-                  </div>
-                </div>
-              </Drawer>
+          <Drawer v-if="playgroundConfig.custom" :is-open="false" title="Custom laws" position="below-trigger" :backdrop="false" width="md">
+            <template #trigger>
+              <button type="button" class="help-link">Custom laws</button>
+            </template>
+            <div class="form">
+              <div class="form-row">
+                <p>A proof you finish here can be used as a law. Press Manage custom laws under the proof, pick the ones you want, and they appear in the Custom Laws group.</p>
+              </div>
             </div>
-          </div>
+          </Drawer>
+
+          <Drawer v-if="playgroundConfig.meta" :is-open="false" title="Meta laws" position="below-trigger" :backdrop="false" width="md">
+            <template #trigger>
+              <button type="button" class="help-link">Meta laws</button>
+            </template>
+            <div class="form">
+              <div class="form-row">
+                <p>The Meta Laws group holds laws made from your custom laws.</p>
+              </div>
+              <div class="form-row">
+                <p><strong>Duals:</strong> with <span v-html="renderLatex('A \\cup B = B \\cup A', proofTheory)"></span>, its dual <span v-html="renderLatex('A \\cap B = B \\cap A', proofTheory)"></span> is there too.</p>
+              </div>
+              <div v-if="proofTheory.id === 'set_theory'" class="form-row">
+                <p><strong>Complements:</strong> with <span v-html="renderLatex('A \\cup B = \\mathcal{U}', proofTheory)"></span> and <span v-html="renderLatex('A \\cap B = \\emptyset', proofTheory)"></span> among your custom laws, <span v-html="renderLatex('B = A^c', proofTheory)"></span> is there too.</p>
+              </div>
+            </div>
+          </Drawer>
         </div>
-      </div>
+      </header>
 
-      <!-- Proof Interface Component -->
       <ProofInterface
         ref="playgroundProofInterfaceRef"
         :problem="customProblem"
-        :theory="selectedTheory"
+        :theory="proofTheory"
         :rules="availableRules"
         :allow-custom-laws="playgroundConfig.custom"
         :allow-meta="playgroundConfig.meta"
@@ -267,17 +235,8 @@
         @save="handleSave"
         @complete="handleComplete"
         @status-change="handleStatusChange"
+        @restart="restartProof"
       />
-
-      <!-- Actions -->
-      <div class="actions">
-        <Button variant="muted" @click="restartProof">
-          Start again
-        </Button>
-        <Button variant="primary" @click="handleSaveAndExit">
-          Save & Exit
-        </Button>
-      </div>
     </div>
   </div>
 </template>
@@ -307,12 +266,13 @@ import SymbolPalette from '@/components/SymbolPalette.vue';
 import ProofInterface from '@/components/proof/ProofInterface.vue';
 import Accordion from '@/components/Accordion.vue';
 import { useAlert } from '@/composables/useAlert';
+import { isEmbedded, DEMO_PLAYGROUND, demoPlaygroundSteps } from '@/demo';
 
 const route = useRoute();
 const configStore = useConfigStore();
 const proofStore = useProofStore();
 const authStore = useAuthStore();
-const { showConfirm } = useAlert();
+const { showAlert } = useAlert();
 
 /**
  * @type {import('vue').Ref<Object>}
@@ -443,6 +403,20 @@ const equalitySymbol = computed(() => {
 });
 
 /**
+ * The theory of the equation being proved, which the proof section uses
+ * whatever the builder's picker holds.
+ *
+ * @returns {Object|null} Theory object or null
+ */
+const proofTheory = computed(() => {
+  if (!customProblem.value) return null;
+  return configStore.theories?.find(t => t.id === customProblem.value.theory) || null;
+});
+
+/** Equality display symbol for the equation being proved. */
+const proofEquality = computed(() => proofTheory.value?.equality?.display || '=');
+
+/**
  * Whether all required fields are filled to start a proof.
  *
  * @returns {boolean} True if theory, name, LHS, and RHS are all provided
@@ -556,20 +530,34 @@ const handleStartProof = async () => {
 };
 
 /**
- * Returns to the equation builder, prompting to save progress if there are unsaved steps.
+ * Saves the proof and returns to the equation builder. Each checked step is
+ * saved already, so there is nothing to ask.
  *
  * @async
  */
 const handleBackToBuilder = async () => {
-  if (savedSteps.value.length > 0 && customProblem.value) {
-    const shouldSave = await showConfirm('Do you want to save your progress before going back?', { confirmText: 'Save', cancelText: "Don't Save" });
-    if (shouldSave) {
-      await saveCustomProof();
-    }
+  if (savedSteps.value.length > 0) {
+    await saveCustomProof();
   }
 
   showProof.value = false;
   customProblem.value = null;
+};
+
+/**
+ * Picking another theory beside the proof leaves the proof (saved) and opens
+ * the builder on that theory, with empty fields.
+ *
+ * @async
+ * @param {string} theoryId - The theory picked
+ */
+const handleSwitchTheory = async (theoryId) => {
+  if (!customProblem.value || theoryId === customProblem.value.theory) return;
+  await handleBackToBuilder();
+  selectedTheoryId.value = theoryId;
+  proofName.value = '';
+  lhs.value = '';
+  rhs.value = '';
 };
 
 /**
@@ -640,28 +628,13 @@ const saveCustomProof = async (isCompleted = null) => {
 };
 
 /**
- * Restarts the proof by clearing all steps after user confirmation.
- *
- * @async
+ * Saves the proof with no steps, once the proof interface has cleared them
+ * (it asks first).
  */
-const restartProof = async () => {
-  if (await showConfirm('Start again? This deletes every step.', { title: 'Start again', confirmText: 'Start again', cancelText: 'Cancel' })) {
-    savedSteps.value = [];
-    savedCompleted.value = false;
-    saveCustomProof(false);
-  }
-};
-
-/**
- * Saves the proof and returns to the equation builder.
- *
- * @async
- */
-const handleSaveAndExit = async () => {
-  await saveCustomProof();
-  setTimeout(() => {
-    handleBackToBuilder();
-  }, 500);
+const restartProof = () => {
+  savedSteps.value = [];
+  savedCompleted.value = false;
+  saveCustomProof(false);
 };
 
 /**
@@ -732,11 +705,37 @@ const loadFromQuery = async () => {
 };
 
 /**
- * Initializes the component by loading default rules and checking for query parameters.
+ * The embedded demo opens on DEMO_PLAYGROUND with its first steps checked,
+ * or where the visitor left it.
+ */
+const openDemo = () => {
+  const { theory, name, LHS, RHS } = DEMO_PLAYGROUND;
+  const saved = proofStore.getCustomProofByName(theory, name);
+  const hasSaved = saved?.steps?.length > 0;
+
+  selectedTheoryId.value = theory;
+  proofName.value = name;
+  lhs.value = LHS;
+  rhs.value = RHS;
+  customProblem.value = { name, LHS, RHS, theory, custom: true };
+
+  savedSteps.value = hasSaved ? saved.steps : demoPlaygroundSteps(defaultRules.value[theory]);
+  savedCompleted.value = hasSaved ? saved.completed || false : false;
+  savedSelectedLawIds.value = hasSaved ? saved.selectedLawIds || [] : [];
+  showProof.value = true;
+};
+
+/**
+ * Loads the default rules, then a custom proof named in the address, or the
+ * demo's proof when embedded.
  */
 onMounted(async () => {
   await loadDefaultRules();
-  loadFromQuery();
+  if (route.query.custom) {
+    loadFromQuery();
+  } else if (isEmbedded()) {
+    openDemo();
+  }
 });
 
 /**
@@ -812,68 +811,54 @@ watch(() => route.query.custom, (newCustomKey, oldCustomKey) => {
   font-size: var(--font-size-lg);
 }
 
-/* Proof Section Styles */
-.proof-section {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-lg);
+/* Proof section: set out as the Problems tab is */
+.problem-title {
+  font-size: var(--site-step-heading);
+  line-height: var(--site-leading-tight);
+  text-wrap: balance;
 }
 
-.problem-card-container .card-header {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-md);
+.problem-description {
+  max-width: var(--site-measure);
 }
 
-.problem-content {
-  display: flex;
-  gap: var(--spacing-lg);
-}
-
-.problem-left {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-sm);
-}
-
-.problem-right {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-xs);
-  min-width: 350px;
-}
-
-.problem-equation {
-  font-size: var(--font-size-lg);
-  padding: var(--padding-md);
+.equation-box {
+  text-align: center;
+  font-size: var(--font-size-base);
+  padding: var(--padding-sm);
   border: var(--border-width) solid var(--border-muted);
   border-radius: var(--border-radius);
-  text-align: center;
 }
 
-/* Symbols section */
-.symbols-section {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-sm);
+.own-choice {
+  align-items: flex-end;
 }
 
-.shortcut-toggle {
-  display: flex;
-  gap: var(--spacing-xs);
+.theory-pick {
+  width: auto;
+}
+
+.problem-help {
+  gap: var(--site-space-2) var(--site-space-4);
+}
+
+.help-link {
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--site-color-link);
+  font: inherit;
+  font-size: var(--font-size-sm);
+  text-decoration: underline;
+  text-decoration-color: var(--site-color-link-line);
+  text-decoration-thickness: var(--site-underline-width);
+  text-underline-offset: var(--site-underline-offset);
+  cursor: pointer;
 }
 
 .shortcut-toggle :deep(.button) {
   flex: 1;
-}
-
-/* Hints and Info sections */
-.hints-section,
-.info-section {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-sm);
 }
 
 /* Drawer content */
@@ -914,12 +899,13 @@ watch(() => route.query.custom, (newCustomKey, oldCustomKey) => {
     gap: var(--spacing-xs);
   }
 
-  .problem-content {
-    flex-direction: column;
+  .equation-box {
+    font-size: var(--font-size-sm);
+    padding: var(--padding-xs);
   }
 
-  .problem-right {
-    min-width: unset;
+  .theory-pick {
+    flex: 1 1 100%;
   }
 
   .shortcuts-mini {

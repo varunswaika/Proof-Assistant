@@ -50,3 +50,37 @@ export function demoSteps(problem) {
     rule: (problem.rules || []).find((r) => r.name === law),
   })).filter((s) => s.rule);
 }
+
+/**
+ * The equation the Playground opens on: x ∧ (x′ ∨ y) ≡ x ∧ y in Boolean
+ * algebra, a different theory from the Problems tab. It is not one of the
+ * default laws, so it takes a real proof.
+ */
+export const DEMO_PLAYGROUND = {
+  theory: 'boolean_algebra',
+  name: 'Redundancy',
+  LHS: "x ∧ (x' ∨ y)",
+  RHS: 'x ∧ y',
+};
+
+/** Its proof, one line per step with the default law that gives it. */
+export const DEMO_PLAYGROUND_PROOF = [
+  { expression: "(x ∧ x') ∨ (x ∧ y)", law: 'dist_and_or' },
+  { expression: '0 ∨ (x ∧ y)', law: 'complement_and' },
+  { expression: '(x ∧ y) ∨ 0', law: 'comm_or' },
+  { expression: 'x ∧ y', law: 'identity_or' },
+];
+
+/** How many of DEMO_PLAYGROUND_PROOF's steps the Playground opens with. */
+export const DEMO_PLAYGROUND_OPEN_STEPS = 2;
+
+/**
+ * The Playground's opening steps ({expression, rule}), given its theory's
+ * default laws.
+ */
+export function demoPlaygroundSteps(rules = []) {
+  return DEMO_PLAYGROUND_PROOF.slice(0, DEMO_PLAYGROUND_OPEN_STEPS).map(({ expression, law }) => ({
+    expression,
+    rule: rules.find((r) => r.name === law),
+  })).filter((s) => s.rule);
+}
